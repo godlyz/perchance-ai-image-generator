@@ -38,7 +38,9 @@ export function buildSetup(input: SetupInput): Setup {
   const phrase = STYLES.find((s) => s.id === input.style)?.phrase ?? "";
   const ratio = RATIOS.find((r) => r.id === input.ratio) ?? RATIOS[0];
   const seed = Number.isFinite(input.seed) ? Math.abs(Math.floor(input.seed)) % 1_000_000 : 0;
-  return { prompt, fullPrompt: phrase ? `${prompt}, ${phrase}` : prompt, width: ratio.w, height: ratio.h, seed, words: countWords(prompt) };
+  const fullPrompt = phrase ? `${prompt}, ${phrase}` : prompt;
+  // The count covers the whole line the card shows and copies, the style phrase included.
+  return { prompt, fullPrompt, width: ratio.w, height: ratio.h, seed, words: countWords(fullPrompt) };
 }
 
 export const randomSeed = () => Math.floor(Math.random() * 1_000_000);
