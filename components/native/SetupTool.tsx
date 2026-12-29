@@ -141,6 +141,10 @@ export function SetupTool({ t }: { t: UiStrings }) {
       {copied === "failed" ? <p className="pc-error" role="alert">{t.copyFailed}</p> : null}
       {notice ? <p className="pc-note" role="status">{notice}</p> : null}
     </div>
+  ) : state === "error" ? (
+    <div className="pc-result" data-tool-output data-error="empty_prompt">
+      <p className="pc-error" role="alert">{t.errorEmpty}</p>
+    </div>
   ) : null;
 
   return (

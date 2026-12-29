@@ -109,3 +109,5 @@ select:hover, .pc-tool select:hover{border-color:var(--text,var(--ss-text))}
 .pc-seed .pc-seed-input{flex:1 1 8ch;min-inline-size:0;min-block-size:44px}
 .pc-seed .seed{margin:0;font-variant-numeric:tabular-nums;font-size:18px;min-inline-size:5ch}
 .pc-seed .pc-seed-new{flex:0 0 auto;white-space:nowrap}
+
+.pc-result .pc-error{margin:0;font-weight:600}
