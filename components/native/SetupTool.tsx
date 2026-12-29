@@ -49,9 +49,9 @@ export const SAMPLES: { id: string; prompt: string; style: StyleId; ratio: Ratio
   { id: "street", prompt: "A girl with a yellow umbrella waiting at a tram stop in the rain", style: "anime", ratio: "9:16", seed: 7 },
 ];
 
-function SetupCard({ setup, t }: { setup: Setup; t: UiStrings }) {
+function SetupCard({ setup, t, live = false }: { setup: Setup; t: UiStrings; live?: boolean }) {
   return (
-    <div className="pc-card" data-tool-output="">
+    <div className="pc-card" data-tool-output={live ? "" : undefined}>
       <p className="pc-card-prompt">{setup.fullPrompt}</p>
       <dl className="pc-figures">
         <div><dt>{t.pixelSize}</dt><dd>{setup.width} × {setup.height}</dd></div>
@@ -65,7 +65,8 @@ function SetupCard({ setup, t }: { setup: Setup; t: UiStrings }) {
 export function SetupTool({ t }: { t: UiStrings }) {
   const [input, setInput] = useState<SetupInput>({ prompt: "", style: "photo", ratio: "1:1", seed: 4172 });
   useEffect(() => { setInput((v) => (v.prompt ? v : { ...v, seed: randomSeed() })); }, []);
-  const [setup, setSetup] = useState<Setup | null>(null);
+  // Once started, the result follows the controls live (a new seed or style shows at once).
+  const [started, setStarted] = useState(false);
   const [state, setState] = useState<"idle" | "error" | "success">("idle");
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
   const [notice, setNotice] = useState("");
@@ -80,7 +81,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
       promptRef.current?.focus();
       return;
     }
-    setSetup(buildSetup(input));
+    setStarted(true);
     setState("success");
     setCopied("idle");
   };
@@ -101,7 +102,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
     undo.current = { ...input };
     const next = { prompt: sample.prompt, style: sample.style, ratio: sample.ratio, seed: sample.seed };
     setInput(next);
-    setSetup(buildSetup(next));
+    setStarted(true);
     setState("success");
     setCopied("idle");
     setNotice(t.sampleLoaded);
@@ -113,15 +114,16 @@ export function SetupTool({ t }: { t: UiStrings }) {
     undo.current = null;
     setInput(back);
     const ok = back.prompt.trim().length > 0;
-    setSetup(ok ? buildSetup(back) : null);
+    setStarted(ok);
     setState(ok ? "success" : "idle");
     setNotice("");
   };
 
+  const setup = started ? buildSetup(input) : null;
   const result: ReactNode = setup ? (
     <div className="pc-result">
       <h2 className="pc-result-title">{t.resultTitle}</h2>
-      <SetupCard setup={setup} t={t} />
+      <SetupCard setup={setup} t={t} live />
       <div className="pc-result-actions">
         <button type="button" className="ss-secondary pc-copy" onClick={copy}>{copied === "done" ? t.copied : t.copy}</button>
         {notice ? <button type="button" className="pc-link" onClick={undoSample}>{t.undo}</button> : null}
@@ -132,10 +134,11 @@ export function SetupTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
+    <div data-capability="generate-image" className="pc-capability">
     <ToolFrame
       id="tool"
       label={t.toolLabel}
-      state={setup ? "success" : state === "error" ? "error" : "idle"}
+      state={started ? "success" : state === "error" ? "error" : "idle"}
       error={state === "error" ? "empty_prompt" : undefined}
       input={
         <form className="pc-form pc-tool" onSubmit={(e) => { e.preventDefault(); start(); }}>
@@ -158,7 +161,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
             </Field>
             <Field label={t.seedLabel}>
               <div className="pc-seed">
-                <output className="seed" aria-live="polite">{input.seed}</output>
+                <output className="seed" name="seed" data-output="seed" aria-live="polite">{input.seed}</output>
                 <button type="button" className="ss-secondary pc-seed-new" onClick={() => setInput({ ...input, seed: randomSeed() })}>{t.seedNew}</button>
               </div>
             </Field>
@@ -178,5 +181,6 @@ export function SetupTool({ t }: { t: UiStrings }) {
           before: <p className="pc-before">{s.prompt}</p>, result: <SetupCard setup={buildSetup(s)} t={t} /> }))}
         labels={{ sample: t.sample, before: t.before, result: t.result, tryIt: t.tryIt }} onTry={trySample} />
     </ToolFrame>
+    </div>
   );
 }
