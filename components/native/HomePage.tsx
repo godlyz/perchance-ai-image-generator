@@ -8,7 +8,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 /** Home: the setup tool first, then what a visitor asks about it, back to the tool. */
 export default function HomePage({ content, config, language }: NativePageProps) {
   const t = useStrings(language ?? "en");
-  const lead = (content.ctas ?? [])[0]?.label ?? t.copyPrompt;
+  const lead = t.startEmpty;
   return (
     <PageShell config={config} language={language ?? "en"}>
       <HeroTool id="tool" title={content.h1} intro={content.heroText}>

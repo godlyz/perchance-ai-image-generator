@@ -1,11 +1,11 @@
 {
   "title": "Perchance AI Image Generator – Free, No Sign-Up",
-  "description": "Type a sentence and get an image in your browser. Free, no sign-up, no daily count, and nothing you type is uploaded. Each picture keeps its prompt and seed.",
+  "description": "Type a sentence and get a ready-to-use image prompt, size and seed in your browser. Free, no sign-up, no daily count, and nothing you type is uploaded. Copy the setup into the image generator you already use.",
   "h1": "Perchance AI Image Generator",
-  "heroText": "Type a line, press one button and get a picture: free, with no sign-up and no daily count. It is text to image on your own device, so nothing you type is uploaded, and the result is shown with the prompt and seed that made it.",
+  "heroText": "Type a line, press one button and get a picture setup: the full prompt, a 512-pixel size and a seed, ready to copy. Free, with no sign-up and no daily count, and nothing you type leaves your device.",
   "ctas": [
     {
-      "label": "Generate an image",
+      "label": "Set up a prompt",
       "href": "/",
       "primary": true
     },
@@ -19,65 +19,110 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "There is one box to fill and one button to press. Everything after that happens on your side of the screen.",
+      "body": "There is one box to fill and one button to press. The setup card does the wording, the size and the seed for you; the picture itself is drawn by the image generator you paste the setup into.",
       "steps": [
         {
           "title": "Write what you want",
-          "body": "Describe the subject, the setting and the light in plain words. A style preset is optional: it leans the whole picture toward one look, such as a photo or an illustration."
+          "body": "Describe the subject, the setting and the light in plain words. A style preset is optional: it leans the whole prompt toward one look, such as a photo or an illustration."
         },
         {
-          "title": "Set the shape",
-          "body": "The aspect ratio decides whether the picture is square, wide or tall, so it fits a post, a banner or a phone screen without cropping."
+          "title": "Pick the size",
+          "body": "One fixed size, 512 by 512 pixels, so the picture is square and fits a post, a mock-up or a placeholder without cropping. The size is written into the setup."
         },
         {
-          "title": "Wait for it",
-          "body": "The first picture pauses while a small open model loads into your browser; later ones are quicker. A progress bar shows how far along it is and the page stays usable."
+          "title": "Set the seed",
+          "body": "The seed is the number that makes the same prompt give the same picture again. Keep it to repeat a result you like, or press New seed for a different one."
         },
         {
-          "title": "Keep the result",
-          "body": "Your picture appears with its prompt and its seed, the number that makes the same prompt give the same picture again. From there you can save it to your device as you would any picture in a browser."
+          "title": "Copy the setup",
+          "body": "The card shows the finished prompt with its style, size and seed, counts its words and copies the whole line in one press. Paste it into the image generator you already use."
         }
       ]
     },
     {
       "id": "what-to-expect",
-      "title": "What a free image looks like",
-      "body": "A model small enough to live in a browser is fast to start and light on detail. These are the honest limits before you press the button.",
+      "title": "What the setup card does and does not do",
+      "body": "This page is a Perchance AI image generator prompt setup, not a picture on this page. The card writes the line and its settings; these are the honest limits before you press the button.",
       "items": [
         {
           "title": "Size",
-          "body": "Pictures are at most 512 pixels on each side. That is enough for a post, a mock-up or a placeholder, and soft if you print it large."
+          "body": "Every setup is 512 by 512 pixels. That is enough for a post, a mock-up or a placeholder, and soft if you print it large. Change the size only if your generator offers another."
         },
         {
           "title": "Speed",
-          "body": "A desktop with a graphics chip is quick once the model has loaded. A phone takes longer, and the first picture on any device waits for the model."
+          "body": "The card writes the setup at once, with nothing to download. The picture itself takes as long as your image generator takes, and the first picture on any device waits for that generator's model."
         },
         {
           "title": "Detail",
-          "body": "Small text inside the picture, hands and crowded scenes are where a small model slips. Shorter, concrete prompts usually do better."
+          "body": "Small text inside the picture, hands and crowded scenes are where a small model slips. Shorter, concrete prompts usually do better, and the card's word count helps you keep it short."
         },
         {
           "title": "Browser",
-          "body": "It needs a recent desktop or mobile browser with hardware acceleration switched on. Where the browser cannot run it, the page says so instead of showing a blank frame."
+          "body": "It needs a recent desktop or mobile browser. Nothing is installed and nothing is uploaded: the prompt, the seed and the copied line stay on your device."
         },
         {
           "title": "Why it can run here",
           "body": "One-step models of this kind have been measured in a browser at about a third of a second per picture on a fast desktop graphics chip ([open benchmark report](https://github.com/leehack/llamadart/issues/969)), and browser text to image of this type keeps all processing on the device ([model card](https://huggingface.co/Zhare-AI/sd-1-5-webgpu))."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The setup card at a glance",
+        "columns": [
+          "Part",
+          "What it sets",
+          "Why it matters"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Prompt",
+              "Your words plus the style preset",
+              "The only thing the picture is drawn from"
+            ]
+          },
+          {
+            "cells": [
+              "Size",
+              "512 × 512 pixels",
+              "Square, fits a post or a mock-up"
+            ]
+          },
+          {
+            "cells": [
+              "Seed",
+              "A number, new on request",
+              "The same prompt and seed give the same picture"
+            ]
+          },
+          {
+            "cells": [
+              "Word count",
+              "Shown under the prompt",
+              "Short, concrete prompts do better"
+            ]
+          },
+          {
+            "cells": [
+              "Copy",
+              "One press for the whole line",
+              "Paste it into your image generator"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "free-and-terms",
       "title": "Free, private and yours to use",
-      "body": "The free tier has no account, no daily count and no ads. It can afford to be free because your own hardware does the drawing.",
+      "body": "The setup card has no account, no daily count and no ads. It can afford to be free because it writes a prompt and settings on your own device, and your image generator does the drawing.",
       "items": [
         {
-          "title": "Commercial use",
-          "body": "The pictures you make are yours to use in personal and commercial projects under the [terms of service](/terms/). This site claims no ownership of them."
+          "title": "Free",
+          "body": "$0. For anyone who wants a picture setup now. The card runs on your own device with no sign-in, writes the prompt with the optional style preset, a 512-pixel size and a seed, and copies the whole line in one press."
         },
         {
           "title": "Privacy",
-          "body": "On the free path your prompt and your picture never leave your device. What a paid plan sends, and what is kept, is on the [privacy policy](/privacy/) page."
+          "body": "Nothing you type is uploaded. The prompt, the style preset and the seed stay in your browser on your own device, and leave it only when you paste the copied line into the image generator you choose."
         },
         {
           "title": "An independent site",
@@ -123,18 +168,18 @@
     },
     {
       "id": "start-now",
-      "title": "Ready for your first picture?",
-      "body": "The box at the top of this page is all you need."
+      "title": "Set up your first prompt",
+      "body": "Write one line and let the card finish the prompt, the size and the seed."
     }
   ],
   "faq": [
     {
       "question": "Do I need to install anything?",
-      "answer": "No. Everything runs in the page in your browser, on a computer or a phone. There is no app to download, no extension and no account to create before your first image."
+      "answer": "No. The setup card runs in the page in your browser, on a computer or a phone, with nothing to download, no extension and no account. Copy the line it writes into the image generator you already use."
     },
     {
-      "question": "How long does the first image take?",
-      "answer": "The very first picture waits while the model files are fetched into your browser, which can take a while on a slow connection. A progress bar shows it. Your browser keeps those files, so later visits skip most of that wait."
+      "question": "How long does the setup take?",
+      "answer": "The card writes the prompt, size and seed at once, with no model to fetch and no progress bar. The picture itself takes as long as the image generator you paste the line into takes."
     },
     {
       "question": "Can I add a reference image?",
@@ -142,15 +187,15 @@
     },
     {
       "question": "Can I run several prompts at once?",
-      "answer": "On the free path one image is made at a time, because each request uses your whole device. Running three prompts at once is part of the Studio plan on the pricing page."
+      "answer": "Yes. Press New seed, change a word and press the button again as often as you like: each run copies a new line, and nothing is queued or counted. The image generator you paste into decides how many pictures it draws at once."
     },
     {
-      "question": "Why don't my pictures match the perchance.org generator?",
-      "answer": "It is a different model drawing them. This perchance image generator uses a small open model inside your browser, so the same prompt gives a different picture here, with different strengths in faces, hands and text."
+      "question": "Does this draw like the perchance.org generator?",
+      "answer": "It does not draw at all. This perchance image generator card writes the prompt, the 512-pixel size and the seed; perchance.org and any other generator then draw with their own model, so the picture differs from one generator to the next."
     },
     {
       "question": "Does it make adult content?",
-      "answer": "No. It is built for ordinary pictures: characters, places, products, illustrations and ideas to share. There is no adult mode, and prompts for it are not supported."
+      "answer": "The card does not filter prompts, and it does not draw anything: what comes out depends on the image generator you use. It is meant for ordinary pictures: characters, places, products, illustrations and ideas to share."
     }
   ],
   "schema": {

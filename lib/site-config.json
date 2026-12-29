@@ -6,576 +6,332 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Perchance AI Image Generator – Free, No Sign-Up",
-    "description": "Type a sentence and get an image in your browser. Free, no sign-up, no daily count, and nothing you type is uploaded. Each picture keeps its prompt and seed.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "e58ef7512981f25c4a2f843a75d3e8a23c76400c2b1c220d6ce66ec31cfa47a7",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d845ea15663647a23c1c189fec223863fa5c969a3afa006e9e8506299aa95d6c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Perchance AI Image Generator",
-    "description": "Free browser generation with no sign-up, or paid plans with a stronger cloud model: Pro and Studio monthly or yearly, and a 7-Day Pass for one project.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f4b77851ad226613819f60442e93bdf03137596ed1ea69fafe6b33de594e5302",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:36be851004d6c0afa6c707235c5a0bdba492b9a4e079ae7640a608342b27a1f6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About – Perchance AI Image Generator",
-    "description": "Who runs this independent site, how its browser-based generator makes a picture from your prompt, and what it deliberately leaves out.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c33f6271d7edde22106988f86f2f4c049568e05e50dd0335bf0a8a2b77a4106c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d9a2da245a496829e9326e6bb87ec9c306caf24946c56d8188b187f9ad925a60",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact – Perchance AI Image Generator",
-    "description": "Write to the owner of this site about a wrong result, a plan or billing, or your data. What to include in your message, and what this site cannot help with.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "39c51234ca86303b900c8aab8e2be4fb6e087a4e5f6f7addbaf3d609ca4c7176",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ce30b5fb8a7c59ca0f413007f14bb0300c5e6c9f62669a9ef53e79d3cacaa56e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Perchance AI Image Generator",
-    "description": "What stays on your device when you generate free, what each cloud image sends to the server, and how payments and contact messages are handled.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:61b6f76e2f9e9bafedfa2cf70dcf6ed1e216009dd484724f00a32741cf45ac99",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Perchance AI Image Generator",
-    "description": "The terms for using Perchance AI Image Generator: free use on your device, paid cloud images, what you are responsible for, and how plans end.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:676d92cd68f128dc0c1b950a9f2337458bab841b489433fcd7b60e2b1448572f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Perchance AI Image Generator",
-    "description": "Which cookies Perchance AI Image Generator sets (only a sign-in session), which the payment processor sets, and how to block them.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy – Perchance AI Image Generator",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e773aacc28f39f24208512f1075db15610b728ae96b02d9a5088d5667063d4a9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – Perchance AI Image Generator",
-    "description": "How cancellations and refunds work for Pro, Studio and the 7-Day Pass, including when money comes back for an undelivered cloud image.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy – Perchance AI Image Generator",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:da12a09a464c66e1302976dfc24122c74f67ac0b2ac799ddf0b0193198fcce5e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Perchance AI Image Generator – Free, No Sign-Up",
+      "description": "Type a sentence and get an image in your browser. Free, no sign-up, no daily count, and nothing you type is uploaded. Each picture keeps its prompt and seed.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "e58ef7512981f25c4a2f843a75d3e8a23c76400c2b1c220d6ce66ec31cfa47a7",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d845ea15663647a23c1c189fec223863fa5c969a3afa006e9e8506299aa95d6c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Perchance AI Image Generator",
+      "description": "Free browser generation with no sign-up, or paid plans with a stronger cloud model: Pro and Studio monthly or yearly, and a 7-Day Pass for one project.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f4b77851ad226613819f60442e93bdf03137596ed1ea69fafe6b33de594e5302",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:36be851004d6c0afa6c707235c5a0bdba492b9a4e079ae7640a608342b27a1f6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About – Perchance AI Image Generator",
+      "description": "Who runs this independent site, how its browser-based generator makes a picture from your prompt, and what it deliberately leaves out.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c33f6271d7edde22106988f86f2f4c049568e05e50dd0335bf0a8a2b77a4106c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d9a2da245a496829e9326e6bb87ec9c306caf24946c56d8188b187f9ad925a60",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – Perchance AI Image Generator",
+      "description": "Write to the owner of this site about a wrong result, a plan or billing, or your data. What to include in your message, and what this site cannot help with.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "39c51234ca86303b900c8aab8e2be4fb6e087a4e5f6f7addbaf3d609ca4c7176",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ce30b5fb8a7c59ca0f413007f14bb0300c5e6c9f62669a9ef53e79d3cacaa56e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Perchance AI Image Generator",
+      "description": "What stays on your device when you generate free, what each cloud image sends to the server, and how payments and contact messages are handled.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:61b6f76e2f9e9bafedfa2cf70dcf6ed1e216009dd484724f00a32741cf45ac99",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Perchance AI Image Generator",
+      "description": "The terms for using Perchance AI Image Generator: free use on your device, paid cloud images, what you are responsible for, and how plans end.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:676d92cd68f128dc0c1b950a9f2337458bab841b489433fcd7b60e2b1448572f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Perchance AI Image Generator",
+      "description": "Which cookies Perchance AI Image Generator sets (only a sign-in session), which the payment processor sets, and how to block them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – Perchance AI Image Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e773aacc28f39f24208512f1075db15610b728ae96b02d9a5088d5667063d4a9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Perchance AI Image Generator",
+      "description": "How cancellations and refunds work for Pro, Studio and the 7-Day Pass, including when money comes back for an undelivered cloud image.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Perchance AI Image Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:da12a09a464c66e1302976dfc24122c74f67ac0b2ac799ddf0b0193198fcce5e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#1e1b18",
-  "surface": "#2a2622",
-  "text": "#f1ece4",
-  "accent": "#f2c230",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One centred tool stage on the home; inner pages open with a",
-  "navigationModel": "Header: mark and wordmark left, Pricing, About and Contact g",
-  "heroComposition": "A single compact title line centred over the tool card; noth",
-  "radiusFamily": "14px on cards and the tool, 10px on controls, inner corners",
-  "buttonGeometry": "Flat filled rounded rectangle, 48px high, sentence-case verb",
-  "surfaceTreatment": "A surface is its fill one tone step from the ground; no outl",
-  "backgroundTexture": "None; the darkroom ground is flat warm charcoal.",
-  "dataDisplay": "Figures in tabular digits; the seed is the one number set la",
-  "iconLanguage": "No icon set; only the brand frame and the drawn select arrow",
-  "sectionSequence": [
-    "tool",
-    "short-answer",
-    "how-it-works-beside-what-to-expect",
-    "terms-beside-prompt-tips",
-    "questions",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "result card fades up on arrival",
-    "progress line fills under the primary while working",
-    "questions open with a short height transition"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#1e1b18",
     "surface": "#2a2622",
     "text": "#f1ece4",
     "accent": "#f2c230",
-    "secondary": "#8fb59a",
-    "gradient": {
-      "angle": 150,
-      "from": "#372f1b",
-      "to": "#5e4d1f"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One centred tool stage on the home; inner pages open with a",
+    "navigationModel": "Header: mark and wordmark left, Pricing, About and Contact g",
+    "heroComposition": "A single compact title line centred over the tool card; noth",
+    "radiusFamily": "14px on cards and the tool, 10px on controls, inner corners",
+    "buttonGeometry": "Flat filled rounded rectangle, 48px high, sentence-case verb",
+    "surfaceTreatment": "A surface is its fill one tone step from the ground; no outl",
+    "backgroundTexture": "None; the darkroom ground is flat warm charcoal.",
+    "dataDisplay": "Figures in tabular digits; the seed is the one number set la",
+    "iconLanguage": "No icon set; only the brand frame and the drawn select arrow",
+    "sectionSequence": [
+      "tool",
+      "short-answer",
+      "how-it-works-beside-what-to-expect",
+      "terms-beside-prompt-tips",
+      "questions",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "result card fades up on arrival",
+      "progress line fills under the primary while working",
+      "questions open with a short height transition"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1e1b18",
+      "surface": "#2a2622",
+      "text": "#f1ece4",
+      "accent": "#f2c230",
+      "secondary": "#8fb59a",
+      "gradient": {
+        "angle": 150,
+        "from": "#372f1b",
+        "to": "#5e4d1f"
+      },
+      "font": "'Instrument Sans', system-ui, sans-serif",
+      "headingFont": "'Big Shoulders Display', 'Instrument Sans', sans-serif"
     },
-    "font": "'Instrument Sans', system-ui, sans-serif",
-    "headingFont": "'Big Shoulders Display', 'Instrument Sans', sans-serif"
-  },
-  "variantDefaults": {
-    "cards": "quiet surface fill, no icon, no border, title and one paragr",
-    "faq": "closed questions, one chevron drawn in accent"
-  },
-  "aestheticDirection": "sampling grid: charcoal darkroom, one chrome-yellow frame, t",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.05,
-      "section": 1.1
+    "variantDefaults": {
+      "cards": "quiet surface fill, no icon, no border, title and one paragr",
+      "faq": "closed questions, one chevron drawn in accent"
     },
-    "headingTracking": "0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.5,
-      "ease": "cubic-bezier(0.2,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Every picture remembers its seed.",
-    "lede": "Free text to image in your browser with the prompt and seed kept beside each picture."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "sampling grid: charcoal darkroom, one chrome-yellow frame, t",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.1
       },
-      {
-        "type": "hero",
-        "variant": "one compact centred title line, nothing above the tool",
-        "source": "opening",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "one large card split in two: prompt, two selects, seed and t",
-        "capability": "generate-image",
-        "motion": "the result card fades up 240ms ease-out when it arrives; the"
-      },
-      {
-        "type": "prose",
-        "variant": "the short answer under the tool, centred, one line, with its",
-        "source": "opening",
-        "emphasis": "quiet"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "numbered at text size, one column",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "quiet surface cards, no icons, title and one paragraph; the",
-                "source": "what-to-expect"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "same quiet surface cards",
-                "source": "free-and-terms"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "same quiet surface cards, the fifteen-to-twenty-five-word fi",
-                "source": "prompt-tips"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "questions open to answers, one style site-wide",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one accent-filled action whose words are the tool's own verb",
-        "source": "start-now"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.5,
+        "ease": "cubic-bezier(0.2,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one-line title and a short lede, no essay",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "conventional pricing cards: Free, Pro, Pro yearly, Studio, S",
-                  "source": "plans",
-                  "label": "plans"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "variant": "rows grouped under the plan columns, the Pro column tinted",
-          "source": "comparison",
-          "mobilePresentation": "priority"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed questions",
-          "source": "faq"
-        },
-        {
-          "type": "prose",
-          "source": "trust",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every picture remembers its seed.",
+      "lede": "Free text to image in your browser with the prompt and seed kept beside each picture."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "four steps beside a code-drawn diagram of prompt, preset and",
-                  "source": "how-an-image-is-made"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "quiet surface cards",
-                  "source": "what-it-does-not-do"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "ends on the contact link, no site map",
-          "source": "who-runs-it"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "title with the reply-time sentence; the site's contact form",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "four quiet cards, one per kind of message",
-                  "source": "what-to-write"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "quieter still, emphasis quiet",
-                  "source": "what-we-cannot-help-with"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -669,419 +425,684 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line title and a short lede, no essay",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "conventional pricing cards: Free, Pro, Pro yearly, Studio, S",
+                    "source": "plans",
+                    "label": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "rows grouped under the plan columns, the Pro column tinted",
+            "source": "comparison",
+            "mobilePresentation": "priority"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed questions",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four steps beside a code-drawn diagram of prompt, preset and",
+                    "source": "how-an-image-is-made"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "quiet surface cards",
+                    "source": "what-it-does-not-do"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "ends on the contact link, no site map",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "title with the reply-time sentence; the site's contact form",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four quiet cards, one per kind of message",
+                    "source": "what-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "quieter still, emphasis quiet",
+                    "source": "what-we-cannot-help-with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred title line, nothing above the tool",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one large card split in two: prompt, two selects, seed and t",
+            "capability": "generate-image",
+            "motion": "the result card fades up 240ms ease-out when it arrives; the"
+          },
+          {
+            "type": "prose",
+            "variant": "the short answer under the tool, centred, one line, with its",
+            "source": "opening",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "numbered at text size, one column",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "quiet surface cards, no icons, title and one paragraph; the",
+                    "source": "what-to-expect"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "same quiet surface cards",
+                    "source": "free-and-terms"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "same quiet surface cards, the fifteen-to-twenty-five-word fi",
+                    "source": "prompt-tips"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "questions open to answers, one style site-wide",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one accent-filled action whose words are the tool's own verb",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "generate-image",
-    "title": "Image generation setup",
-    "jtbd": "From the visitor's text prompt, optional style preset and aspect ratio, generate an image on the visitor's own device with an open one-step model (WebGPU, WASM fallback) and show it with its prompt and seed.",
-    "inputs": [
-      {
-        "id": "p",
-        "kind": "text",
-        "label": "Describe your picture",
-        "placeholder": "A red barn at golden hour, wide field behind it",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "generate-image",
+      "title": "Image generation setup",
+      "jtbd": "From the visitor's text prompt, optional style preset and aspect ratio, generate an image on the visitor's own device with an open one-step model (WebGPU, WASM fallback) and show it with its prompt and seed.",
+      "inputs": [
+        {
+          "id": "p",
           "kind": "text",
-          "profile": "one or two plain sentences, 15-25 words"
+          "label": "Describe your picture",
+          "placeholder": "A red barn at golden hour, wide field behind it",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "one or two plain sentences, 15-25 words"
+          }
+        },
+        {
+          "id": "s",
+          "kind": "select",
+          "label": "Style",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "photorealistic",
+              "label": "Photorealistic"
+            },
+            {
+              "value": "oil-painting",
+              "label": "Oil painting"
+            },
+            {
+              "value": "anime",
+              "label": "Anime"
+            },
+            {
+              "value": "pixel-art",
+              "label": "Pixel art"
+            },
+            {
+              "value": "ink-sketch",
+              "label": "Ink sketch"
+            }
+          ]
+        },
+        {
+          "id": "ar",
+          "kind": "select",
+          "label": "Aspect ratio",
+          "required": true,
+          "options": [
+            {
+              "value": "1:1",
+              "label": "1:1"
+            },
+            {
+              "value": "4:3",
+              "label": "4:3"
+            },
+            {
+              "value": "3:4",
+              "label": "3:4"
+            },
+            {
+              "value": "16:9",
+              "label": "16:9"
+            },
+            {
+              "value": "9:16",
+              "label": "9:16"
+            }
+          ]
+        },
+        {
+          "id": "random",
+          "kind": "text",
+          "label": "Seed (optional)",
+          "placeholder": "Leave blank for a derived seed"
         }
+      ],
+      "output": {
+        "label": "Generation setup",
+        "description": "A card showing the full prompt, the pixel size, the seed in large accent digits, the word count, and a Copy setup button; the outlined frame beside it takes the chosen ratio."
       },
-      {
-        "id": "s",
-        "kind": "select",
-        "label": "Style",
-        "options": [
-          {
-            "value": "none",
-            "label": "None"
+      "acceptance": [
+        {
+          "id": "wide-photo",
+          "given": {
+            "p": "A red barn at golden hour",
+            "s": "photorealistic",
+            "ar": "16:9",
+            "random": "4242"
           },
-          {
-            "value": "photorealistic",
-            "label": "Photorealistic"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "4242"
+            },
+            {
+              "kind": "contains",
+              "value": "512 × 288"
+            },
+            {
+              "kind": "contains",
+              "value": "photorealistic photograph"
+            },
+            {
+              "kind": "contains",
+              "value": "6 words"
+            }
+          ]
+        },
+        {
+          "id": "square-ink",
+          "given": {
+            "p": "A ceramic mug on a wooden table",
+            "s": "ink-sketch",
+            "ar": "1:1",
+            "random": "7"
           },
-          {
-            "value": "oil-painting",
-            "label": "Oil painting"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "512 × 512"
+            },
+            {
+              "kind": "contains",
+              "value": "ink sketch on paper"
+            },
+            {
+              "kind": "contains",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "id": "portrait-blank-seed",
+          "given": {
+            "p": "A woman reading by a window",
+            "s": "none",
+            "ar": "9:16",
+            "random": "31"
           },
-          {
-            "value": "anime",
-            "label": "Anime"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "288 × 512"
+            },
+            {
+              "kind": "not-contains",
+              "value": "ink sketch"
+            }
+          ]
+        },
+        {
+          "id": "long-prompt",
+          "given": {
+            "p": "A crowded street market at night with neon signs, wet pavement, many people carrying bags, a dog, a bicycle, stalls of fruit and a man selling flowers",
+            "s": "anime",
+            "ar": "4:3",
+            "random": "900"
           },
-          {
-            "value": "pixel-art",
-            "label": "Pixel art"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "512 × 384"
+            },
+            {
+              "kind": "contains",
+              "value": "anime illustration"
+            },
+            {
+              "kind": "contains",
+              "value": "29 words"
+            }
+          ]
+        },
+        {
+          "id": "no-prompt",
+          "given": {
+            "p": "",
+            "s": "none",
+            "ar": "1:1",
+            "random": ""
           },
-          {
-            "value": "ink-sketch",
-            "label": "Ink sketch"
-          }
-        ]
-      },
-      {
-        "id": "ar",
-        "kind": "select",
-        "label": "Aspect ratio",
-        "required": true,
-        "options": [
-          {
-            "value": "1:1",
-            "label": "1:1"
-          },
-          {
-            "value": "4:3",
-            "label": "4:3"
-          },
-          {
-            "value": "3:4",
-            "label": "3:4"
-          },
-          {
-            "value": "16:9",
-            "label": "16:9"
-          },
-          {
-            "value": "9:16",
-            "label": "9:16"
-          }
-        ]
-      },
-      {
-        "id": "random",
-        "kind": "text",
-        "label": "Seed (optional)",
-        "placeholder": "Leave blank for a derived seed"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Write a prompt first"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Nothing typed here leaves the device; the setup is computed in the page and nothing is uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From the visitor's text prompt, optional style preset and aspect ratio, generate an image on the visitor's own device with an open one-step model (WebGPU, WASM fallback) and show it with its prompt and seed."
     ],
-    "output": {
-      "label": "Generation setup",
-      "description": "A card showing the full prompt, the pixel size, the seed in large accent digits, the word count, and a Copy setup button; the outlined frame beside it takes the chosen ratio."
-    },
-    "acceptance": [
-      {
-        "id": "wide-photo",
-        "given": {
-          "p": "A red barn at golden hour",
-          "s": "photorealistic",
-          "ar": "16:9",
-          "random": "4242"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "4242"
-          },
-          {
-            "kind": "contains",
-            "value": "512 × 288"
-          },
-          {
-            "kind": "contains",
-            "value": "photorealistic photograph"
-          },
-          {
-            "kind": "contains",
-            "value": "6 words"
-          }
-        ]
-      },
-      {
-        "id": "square-ink",
-        "given": {
-          "p": "A ceramic mug on a wooden table",
-          "s": "ink-sketch",
-          "ar": "1:1",
-          "random": "7"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "512 × 512"
-          },
-          {
-            "kind": "contains",
-            "value": "ink sketch on paper"
-          },
-          {
-            "kind": "contains",
-            "value": "7"
-          }
-        ]
-      },
-      {
-        "id": "portrait-blank-seed",
-        "given": {
-          "p": "A woman reading by a window",
-          "s": "none",
-          "ar": "9:16",
-          "random": "31"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "288 × 512"
-          },
-          {
-            "kind": "not-contains",
-            "value": "ink sketch"
-          }
-        ]
-      },
-      {
-        "id": "long-prompt",
-        "given": {
-          "p": "A crowded street market at night with neon signs, wet pavement, many people carrying bags, a dog, a bicycle, stalls of fruit and a man selling flowers",
-          "s": "anime",
-          "ar": "4:3",
-          "random": "900"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "512 × 384"
-          },
-          {
-            "kind": "contains",
-            "value": "anime illustration"
-          },
-          {
-            "kind": "contains",
-            "value": "29 words"
-          }
-        ]
-      },
-      {
-        "id": "no-prompt",
-        "given": {
-          "p": "",
-          "s": "none",
-          "ar": "1:1",
-          "random": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Write a prompt first"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Nothing typed here leaves the device; the setup is computed in the page and nothing is uploaded."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From the visitor's text prompt, optional style preset and aspect ratio, generate an image on the visitor's own device with an open one-step model (WebGPU, WASM fallback) and show it with its prompt and seed."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1b42b0865ca669856b70ef61dd1ee127330fc0fed4b652776bf41e70998ed060",
   "assetPlan": [
-  {
-    "path": "/images/entities/largest-picture.svg",
-    "subject": "Largest picture",
-    "purpose": "",
-    "alt": "Largest picture",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Largest picture",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/prompts-running-at-once.svg",
-    "subject": "Prompts running at once",
-    "purpose": "",
-    "alt": "Prompts running at once",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Prompts running at once",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/place-in-the-queue.svg",
-    "subject": "Place in the queue",
-    "purpose": "",
-    "alt": "Place in the queue",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Place in the queue",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/runs-on-an-old-phone-or-laptop.svg",
-    "subject": "Runs on an old phone or laptop",
-    "purpose": "",
-    "alt": "Runs on an old phone or laptop",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Runs on an old phone or laptop",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pictures-kept-on-the-site.svg",
-    "subject": "Pictures kept on the site",
-    "purpose": "",
-    "alt": "Pictures kept on the site",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pictures kept on the site",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/account-needed.svg",
-    "subject": "Account needed",
-    "purpose": "",
-    "alt": "Account needed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Account needed",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/renews.svg",
-    "subject": "Renews",
-    "purpose": "",
-    "alt": "Renews",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Renews",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/unused-images-carry-over.svg",
-    "subject": "Unused images carry over",
-    "purpose": "",
-    "alt": "Unused images carry over",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Unused images carry over",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/largest-picture.svg",
+      "subject": "Largest picture",
+      "purpose": "",
+      "alt": "Largest picture",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Largest picture",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/prompts-running-at-once.svg",
+      "subject": "Prompts running at once",
+      "purpose": "",
+      "alt": "Prompts running at once",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Prompts running at once",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/place-in-the-queue.svg",
+      "subject": "Place in the queue",
+      "purpose": "",
+      "alt": "Place in the queue",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Place in the queue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/runs-on-an-old-phone-or-laptop.svg",
+      "subject": "Runs on an old phone or laptop",
+      "purpose": "",
+      "alt": "Runs on an old phone or laptop",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Runs on an old phone or laptop",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pictures-kept-on-the-site.svg",
+      "subject": "Pictures kept on the site",
+      "purpose": "",
+      "alt": "Pictures kept on the site",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pictures kept on the site",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/account-needed.svg",
+      "subject": "Account needed",
+      "purpose": "",
+      "alt": "Account needed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Account needed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/renews.svg",
+      "subject": "Renews",
+      "purpose": "",
+      "alt": "Renews",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Renews",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unused-images-carry-over.svg",
+      "subject": "Unused images carry over",
+      "purpose": "",
+      "alt": "Unused images carry over",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Unused images carry over",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#1e1b18;--surface:#2a2622;--surface-alt:#342f2a;--text:#f1ece4;--text-muted:#b9b0a4;--accent:#f2c230;--on-accent:#1e1b18;--secondary:#8fb59a;--line:#4a443d;--radius:14px;--radius-control:10px;--headingFont:'Big Shoulders Display','Instrument Sans',sans-serif;--font:'Instrument Sans',system-ui,sans-serif}\nhtml{background:var(--background)}\nbody{color:var(--text);font-family:var(--font);line-height:1.6}\nh1,h2,h3{font-family:var(--headingFont);font-weight:600;letter-spacing:0.01em;line-height:1.1;text-wrap:balance}\np{text-wrap:pretty}\na{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}\na:hover{color:#ffd75c}\na:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);min-height:48px;font-weight:600;transition:transform 150ms ease-out,background-color 150ms ease-out}\nbutton.ss-primary:hover{background:#ffd75c}\nbutton.ss-primary:active{transform:scale(0.97);background:#d9ad1c}\nbutton.ss-primary[aria-disabled=\"true\"]{background:#6b5a22;color:#e8dcbc;cursor:not-allowed}\n.ss-secondary{background:var(--surface-alt);color:var(--text);border:0;border-radius:var(--radius-control)}\n.ss-secondary:hover{background:#3f3933}\ninput,select,textarea{border:2px solid var(--line);border-radius:var(--radius-control);background:var(--background);color:var(--text);min-height:48px}\ninput:hover,select:hover,textarea:hover{border-color:var(--text-muted)}\nselect{appearance:none}\n.seed{font-family:var(--headingFont);font-variant-numeric:tabular-nums;color:var(--accent)}\n.frame{border:3px solid var(--accent);border-radius:6px;background:var(--surface)}\n@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "generate-image"
+    "executableCapabilityIds": [
+      "generate-image"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site, not affiliated with perchance.org; the name is used only because it is what people search for. Free pictures are made on your own device; paid plans send your prompt to the site's cloud model.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "An independent site, not affiliated with perchance.org; the name is used only because it is what people search for. Free pictures are made on your own device; paid plans send your prompt to the site's cloud model."
 }

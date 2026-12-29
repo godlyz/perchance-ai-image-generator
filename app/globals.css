@@ -111,3 +111,28 @@ select:hover, .pc-tool select:hover{border-color:var(--text,var(--ss-text))}
 .pc-seed .pc-seed-new{flex:0 0 auto;white-space:nowrap}
 
 .pc-result .pc-error{margin:0;font-weight:600}
+
+/* Quiet buttons are still buttons: a hand cursor, a real height and an edge. */
+.pc-tool .pc-link, .pc-result .pc-link{cursor:pointer;display:inline-flex;align-items:center;min-block-size:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--radius-control,10px);background:var(--surface-alt);color:var(--text);font:inherit;font-weight:600;text-decoration:none}
+.pc-tool .pc-link:hover, .pc-result .pc-link:hover{border-color:var(--text)}
+.pc-tool .pc-link:focus-visible, .pc-result .pc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pc-form :is(button, [type="submit"]){cursor:pointer;border-radius:var(--radius-control,10px)}
+/* Fields: an edge that reads against the background on a phone. */
+.pc-form :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.pc-tool :where(textarea, input:not([type="checkbox"]):not([type="radio"]), select),
+.pc-tool .pc-prompt{border:2px solid color-mix(in srgb, currentColor 55%, transparent)}
+@media (max-width:760px){.pc-contact .pc-form{padding-inline:0;background:transparent;border-radius:0}}
+
+/* Lists of points: each item its own block, its lead phrase on its own line. */
+:where(.pc-steps, .pc-list){display:grid;gap:var(--space-s,16px);margin:0;padding:0;list-style:none;counter-reset:pc-step}
+:where(.pc-steps, .pc-list) > li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3xs,4px);min-inline-size:0;padding-inline-start:2em;position:relative}
+:where(.pc-steps, .pc-list) > li::before{position:absolute;inset-inline-start:0;font-weight:700;color:var(--accent)}
+.pc-list > li::before{content:"\2022"}
+ol.pc-steps > li{counter-increment:pc-step}
+ol.pc-steps > li::before{content:counter(pc-step) ".";font-variant-numeric:tabular-nums}
+:where(.pc-steps, .pc-list) > li > strong{display:block}
+
+/* The home title at the display size; body prose at a readable measure. */
+.ss-hero-head h1{font-size:var(--text-display,var(--step-4));line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+:where(.pc-pagehead .pc-intro, .ss-body > p, .pc-contact-aside p){max-inline-size:68ch}
+.pc-pagehead .pc-intro{min-inline-size:0}
