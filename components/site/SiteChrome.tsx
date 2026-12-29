@@ -3,16 +3,16 @@
 // The site's own header and footer. The kit draws the bar and the drawer; the
 // look comes from the recipe's tokens. Every page the site publishes is
 // reachable from one of the two.
-import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
-import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 export type SiteChromeProps = {
   config: SiteConfig;
   /** Optional: the page's path. The current path is read from the router too. */
   currentPath?: string;
+  language?: string;
 };
 
 function samePath(a: string, b: string) {
@@ -34,27 +34,19 @@ function navLinks(config: SiteConfig) {
   return links;
 }
 
-export function SiteHeader({ config, currentPath }: SiteChromeProps) {
+export function SiteHeader({ config, currentPath, language }: SiteChromeProps) {
   const pathname = usePathname();
   const active = currentPath ?? pathname ?? "";
+  const t = uiStringsFor(language || "en");
   const linkItems = navLinks(config);
   return (
     <Header
       className="pc-header"
-      menuLabel={t(config).menuLabel}
+      menuLabel={t.menuLabel}
       brand={<Brand name={config.brandName} logo={config.brandLogo ? <img src={config.brandLogo} alt="" width="28" height="28" /> : undefined} />}
-      links={
-        <nav className="ss-header-nav" aria-label="Site">
-          {linkItems.map((link) => (
-            <a key={link.href} href={link.href} aria-current={samePath(active, link.href) ? "page" : undefined}>{link.label}</a>
-          ))}
-        </nav>
-      }
-      actions={
-        <>
-          {config.runtimeRequirements?.requiresAuth ? <AccountArea /> : null}
-        </>
-      }
+      links={linkItems.map((link) => (
+        <a key={link.href} href={link.href} aria-current={samePath(active, link.href) ? "page" : undefined}>{link.label}</a>
+      ))}
     />
   );
 }
@@ -74,13 +66,15 @@ function footerGroups(config: SiteConfig) {
   return groups;
 }
 
-function t(config: SiteConfig): { menuLabel: string } {
-  return { menuLabel: "Menu" };
-}
-
-export function SiteFooter({ config }: SiteChromeProps) {
+export function SiteFooter({ config, language }: SiteChromeProps) {
+  const t = uiStringsFor(language || "en");
   return (
-    <Footer className="pc-footer" smallprint={<small className="pc-smallprint">{config.footerNote ? <span>{config.footerNote} </span> : null}{config.publicSalesAllowed ? null : <span>Made with <a href="https://shipsite.ai">ShipSite</a>.</span>}</small>}>
+    <Footer className="pc-footer" smallprint={
+      <small className="pc-smallprint">
+        {config.footerNote ? <span>{config.footerNote} </span> : null}
+        {config.publicSalesAllowed ? null : <span>{t.madeWith} <a href="https://shipsite.ai">ShipSite</a>.</span>}
+      </small>
+    }>
       <div className="ss-footer-columns pc-footer-columns">
         {footerGroups(config).map((group) => (
           <div className="pc-footer-group" key={group.title}>
@@ -92,19 +86,5 @@ export function SiteFooter({ config }: SiteChromeProps) {
         ))}
       </div>
     </Footer>
-  );
-}
-
-/** The page's shell: skip link, header, one main, footer. */
-export function PageShell({ config, currentPath, children }: SiteChromeProps & { children: ReactNode }) {
-  const preview = process.env.NEXT_PUBLIC_BUILD_ENV === "preview";
-  return (
-    <>
-      {preview ? <meta name="robots" content="noindex, nofollow" /> : null}
-      <a className="ss-skip" href="#main">Skip to content</a>
-      <SiteHeader config={config} currentPath={currentPath} />
-      <main id="main">{children}</main>
-      <SiteFooter config={config} />
-    </>
   );
 }

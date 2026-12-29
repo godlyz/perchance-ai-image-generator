@@ -15,10 +15,10 @@ export default function ContactPage({ content, config, language }: NativePagePro
       <div className="ss-container pc-contact">
         <ContactForm language={language ?? "en"} />
         {first ? (
-          <aside className="pc-contact-aside">
+          <section className="pc-contact-aside" id={first.id} data-section>
             <h2>{first.title}</h2>
             <Body text={first.body} />
-          </aside>
+          </section>
         ) : null}
       </div>
       <SectionList sections={rest} faq={content.faq} actionLabel={actionLabel} />

@@ -8,6 +8,7 @@ const primary = {
   menuLabel: "Menu",
   accountLabel: "Account",
   freePlanNote: "Free plan",
+  madeWith: "Made with",
 
   // Tool: labels
   toolLabel: "Image generation setup",
@@ -25,6 +26,7 @@ const primary = {
   // Tool: states
   startEmpty: "Write a prompt first",
   startReady: "Build my prompt",
+  startHint: "Add a prompt, then press to build the setup.",
   startAgain: "Update setup",
   errorEmpty: "Write a prompt first: one line about what should be in the picture.",
   promptHint: "One to two sentences. Say the subject, the light and the mood.",

@@ -34,7 +34,7 @@ export function Body({ text }: { text: string | undefined }) {
 /** The page's own title: the h1 and, beside it on a desktop, its one-line intro. */
 export function PageTitle({ title, intro }: { title: string; intro?: string }) {
   return (
-    <header className="pc-pagehead ss-container">
+    <header className="pc-pagehead">
       <h1 className="pc-title">{title}</h1>
       {intro ? <p className="pc-intro">{inline(intro)}</p> : null}
     </header>

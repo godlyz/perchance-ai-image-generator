@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { ToolResults } from "@/components/ToolResults";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -63,7 +63,8 @@ function SetupCard({ setup, t }: { setup: Setup; t: UiStrings }) {
 }
 
 export function SetupTool({ t }: { t: UiStrings }) {
-  const [input, setInput] = useState<SetupInput>({ prompt: "", style: "photo", ratio: "1:1", seed: randomSeed() });
+  const [input, setInput] = useState<SetupInput>({ prompt: "", style: "photo", ratio: "1:1", seed: 4172 });
+  useEffect(() => { setInput((v) => (v.prompt ? v : { ...v, seed: randomSeed() })); }, []);
   const [setup, setSetup] = useState<Setup | null>(null);
   const [state, setState] = useState<"idle" | "error" | "success">("idle");
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
@@ -137,20 +138,21 @@ export function SetupTool({ t }: { t: UiStrings }) {
       state={setup ? "success" : state === "error" ? "error" : "idle"}
       error={state === "error" ? "empty_prompt" : undefined}
       input={
-        <form className="pc-form" onSubmit={(e) => { e.preventDefault(); start(); }}>
-          <Field label={t.promptLabel} value={state === "error" ? t.errorEmpty : t.promptHint}>
-            <textarea ref={promptRef} name="prompt" rows={3} placeholder={t.promptPlaceholder} value={input.prompt}
+        <form className="pc-form pc-tool" onSubmit={(e) => { e.preventDefault(); start(); }}>
+          <Field label={t.promptLabel} value={state === "error" ? t.errorEmpty : undefined}>
+            <textarea className="pc-prompt" aria-describedby="pc-prompt-hint" ref={promptRef} name="prompt" rows={3} placeholder={t.promptPlaceholder} value={input.prompt}
               aria-invalid={state === "error" || undefined}
               onChange={(e) => { setInput({ ...input, prompt: e.target.value }); if (state === "error") setState("idle"); }} />
           </Field>
+          {state !== "error" ? <p id="pc-prompt-hint" className="ss-hint pc-fieldhint">{t.promptHint}</p> : null}
           <Fields columns={2}>
             <Field label={t.styleLabel}>
-              <select name="style" value={input.style} onChange={(e) => setInput({ ...input, style: e.target.value as StyleId })}>
+              <select name="style" aria-label={t.styleLabel} value={input.style} onChange={(e) => setInput({ ...input, style: e.target.value as StyleId })}>
                 {STYLES.map((s) => <option key={s.id} value={s.id}>{s.id === "none" ? t.styleNone : s.label}</option>)}
               </select>
             </Field>
             <Field label={t.ratioLabel}>
-              <select name="ratio" value={input.ratio} onChange={(e) => setInput({ ...input, ratio: e.target.value as RatioId })}>
+              <select name="ratio" aria-label={t.ratioLabel} value={input.ratio} onChange={(e) => setInput({ ...input, ratio: e.target.value as RatioId })}>
                 {RATIOS.map((r) => <option key={r.id} value={r.id}>{r.id} · {r.w} × {r.h}</option>)}
               </select>
             </Field>
@@ -161,9 +163,10 @@ export function SetupTool({ t }: { t: UiStrings }) {
               </div>
             </Field>
           </Fields>
-          <PrimaryAction type="submit" aria-disabled={!ready || undefined} hint={ready ? undefined : t.startEmpty}>
-            {setup ? t.startAgain : t.startReady}
+          <PrimaryAction type="submit">
+            {ready ? t.startReady : t.startEmpty}
           </PrimaryAction>
+          {ready ? null : <p className="pc-notready">{t.startHint}</p>}
         </form>
       }
       result={result}
@@ -171,7 +174,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
       optionsLabel={t.moreOptions}
     >
       <ToolResults title={t.samplesTitle}
-        samples={SAMPLES.map((s) => ({ id: s.id, label: s.prompt.split(" ").slice(0, 4).join(" ") + "…",
+        samples={SAMPLES.map((s) => ({ id: s.id, label: s.prompt,
           before: <p className="pc-before">{s.prompt}</p>, result: <SetupCard setup={buildSetup(s)} t={t} /> }))}
         labels={{ sample: t.sample, before: t.before, result: t.result, tryIt: t.tryIt }} onTry={trySample} />
     </ToolFrame>
