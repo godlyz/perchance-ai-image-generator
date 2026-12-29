@@ -55,7 +55,7 @@
 
 /* Page title: one size for every inner page, room above, its intro beside it. */
 main > .pc-pagehead{margin-block-start:var(--ss-section-gap,var(--space-xl-2xl));}
-.pc-pagehead{inline-size:min(var(--ss-feature,1200px),100% - 2*var(--ss-gutter));margin-inline:auto;box-sizing:border-box;padding-inline:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ss-gap,32px);align-items:center}
+.pc-pagehead{inline-size:100%;box-sizing:border-box;padding-inline:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ss-gap,32px);align-items:center}
 .pc-pagehead .pc-title{margin:0;font-size:clamp(36px,4.5vw,56px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 .pc-pagehead .pc-intro{margin:0;color:var(--ss-text-muted,var(--text-muted));font-size:18px;line-height:1.5;text-wrap:pretty}
 @media (max-width:860px){.pc-pagehead{grid-template-columns:1fr}.pc-pagehead .pc-title{font-size:clamp(30px,8vw,40px)}}
