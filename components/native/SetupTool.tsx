@@ -134,7 +134,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
-    <div data-capability="generate-image" className="pc-capability">
+    <div data-capability="generate-image" data-operation="tool-spec" data-state={setup ? "success" : state === "error" ? "error" : "idle"} data-error={state === "error" ? "empty_prompt" : undefined} className="pc-capability">
     <ToolFrame
       id="tool"
       label={t.toolLabel}
