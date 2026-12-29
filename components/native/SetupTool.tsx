@@ -12,12 +12,12 @@ export type SetupInput = { prompt: string; style: StyleId; ratio: RatioId; seed:
 export type Setup = { prompt: string; fullPrompt: string; width: number; height: number; seed: number; words: number };
 
 export const STYLES = [
-  { id: "none", phrase: "" },
-  { id: "photo", phrase: "photorealistic photograph", label: "Photorealistic" },
-  { id: "ink", phrase: "ink sketch on paper", label: "Ink sketch" },
+  { id: "none", phrase: "", label: "None" },
+  { id: "photorealistic", phrase: "photorealistic photograph", label: "Photorealistic" },
+  { id: "oil-painting", phrase: "oil painting on canvas", label: "Oil painting" },
   { id: "anime", phrase: "anime illustration", label: "Anime" },
-  { id: "watercolour", phrase: "watercolour painting", label: "Watercolour" },
-  { id: "render", phrase: "3D render", label: "3D render" },
+  { id: "pixel-art", phrase: "pixel art", label: "Pixel art" },
+  { id: "ink-sketch", phrase: "ink sketch on paper", label: "Ink sketch" },
 ] as const;
 export type StyleId = (typeof STYLES)[number]["id"];
 
@@ -44,8 +44,8 @@ export function buildSetup(input: SetupInput): Setup {
 export const randomSeed = () => Math.floor(Math.random() * 1_000_000);
 
 export const SAMPLES: { id: string; prompt: string; style: StyleId; ratio: RatioId; seed: number }[] = [
-  { id: "barn", prompt: "A red barn at golden hour", style: "photo", ratio: "16:9", seed: 4172 },
-  { id: "fox", prompt: "A fox curled asleep under a pine tree in light snow", style: "ink", ratio: "1:1", seed: 90210 },
+  { id: "barn", prompt: "A red barn at golden hour", style: "photorealistic", ratio: "16:9", seed: 4172 },
+  { id: "fox", prompt: "A fox curled asleep under a pine tree in light snow", style: "ink-sketch", ratio: "1:1", seed: 90210 },
   { id: "street", prompt: "A girl with a yellow umbrella waiting at a tram stop in the rain", style: "anime", ratio: "9:16", seed: 7 },
 ];
 
@@ -55,7 +55,7 @@ function SetupCard({ setup, t, live = false }: { setup: Setup; t: UiStrings; liv
       <p className="pc-card-prompt">{setup.fullPrompt}</p>
       <dl className="pc-figures">
         <div><dt>{t.pixelSize}</dt><dd>{setup.width} × {setup.height}</dd></div>
-        <div><dt>{t.words}</dt><dd>{setup.words}</dd></div>
+        <div><dt>{t.words}</dt><dd>{setup.words} {t.words}</dd></div>
         <div><dt>{t.seed}</dt><dd className="seed">{setup.seed}</dd></div>
       </dl>
     </div>
@@ -63,17 +63,22 @@ function SetupCard({ setup, t, live = false }: { setup: Setup; t: UiStrings; liv
 }
 
 export function SetupTool({ t }: { t: UiStrings }) {
-  const [input, setInput] = useState<SetupInput>({ prompt: "", style: "photo", ratio: "1:1", seed: 4172 });
+  const [input, setInput] = useState<SetupInput>({ prompt: "", style: "photorealistic", ratio: "1:1", seed: 4172 });
   useEffect(() => { setInput((v) => (v.prompt ? v : { ...v, seed: randomSeed() })); }, []);
+  // The seed box: blank means "give me one" (input.seed holds it).
+  const [seedText, setSeedText] = useState("");
   // Once started, the result follows the controls live (a new seed or style shows at once).
   const [started, setStarted] = useState(false);
   const [state, setState] = useState<"idle" | "error" | "success">("idle");
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
   const [notice, setNotice] = useState("");
   const undo = useRef<SetupInput | null>(null);
+  const undoSeedText = useRef("");
   const promptRef = useRef<HTMLTextAreaElement>(null);
 
   const ready = input.prompt.trim().length > 0;
+  const typed = Number(seedText);
+  const seedNow = seedText.trim() && Number.isFinite(typed) ? typed : input.seed;
 
   const start = () => {
     if (!ready) {
@@ -100,8 +105,10 @@ export function SetupTool({ t }: { t: UiStrings }) {
     const sample = SAMPLES.find((s) => s.id === id);
     if (!sample) return;
     undo.current = { ...input };
+    undoSeedText.current = seedText;
     const next = { prompt: sample.prompt, style: sample.style, ratio: sample.ratio, seed: sample.seed };
     setInput(next);
+    setSeedText(String(sample.seed));
     setStarted(true);
     setState("success");
     setCopied("idle");
@@ -113,13 +120,14 @@ export function SetupTool({ t }: { t: UiStrings }) {
     const back = undo.current;
     undo.current = null;
     setInput(back);
+    setSeedText(undoSeedText.current);
     const ok = back.prompt.trim().length > 0;
     setStarted(ok);
     setState(ok ? "success" : "idle");
     setNotice("");
   };
 
-  const setup = started ? buildSetup(input) : null;
+  const setup = started ? buildSetup({ ...input, seed: seedNow }) : null;
   const result: ReactNode = setup ? (
     <div className="pc-result">
       <h2 className="pc-result-title">{t.resultTitle}</h2>
@@ -143,29 +151,31 @@ export function SetupTool({ t }: { t: UiStrings }) {
       input={
         <form className="pc-form pc-tool" onSubmit={(e) => { e.preventDefault(); start(); }}>
           <Field label={t.promptLabel} value={state === "error" ? t.errorEmpty : undefined}>
-            <textarea className="pc-prompt" aria-describedby="pc-prompt-hint" ref={promptRef} name="prompt" rows={3} placeholder={t.promptPlaceholder} value={input.prompt}
+            <textarea data-tool-input="p" className="pc-prompt" aria-describedby="pc-prompt-hint" ref={promptRef} name="prompt" rows={3} placeholder={t.promptPlaceholder} value={input.prompt}
               aria-invalid={state === "error" || undefined}
               onChange={(e) => { setInput({ ...input, prompt: e.target.value }); if (state === "error") setState("idle"); }} />
           </Field>
           {state !== "error" ? <p id="pc-prompt-hint" className="ss-hint pc-fieldhint">{t.promptHint}</p> : null}
           <Fields columns={2}>
             <Field label={t.styleLabel}>
-              <select name="style" aria-label={t.styleLabel} value={input.style} onChange={(e) => setInput({ ...input, style: e.target.value as StyleId })}>
-                {STYLES.map((s) => <option key={s.id} value={s.id}>{s.id === "none" ? t.styleNone : s.label}</option>)}
+              <select data-tool-input="s" name="style" aria-label={t.styleLabel} value={input.style} onChange={(e) => setInput({ ...input, style: e.target.value as StyleId })}>
+                {STYLES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
               </select>
             </Field>
             <Field label={t.ratioLabel}>
-              <select name="ratio" aria-label={t.ratioLabel} value={input.ratio} onChange={(e) => setInput({ ...input, ratio: e.target.value as RatioId })}>
+              <select data-tool-input="ar" name="ratio" aria-label={t.ratioLabel} value={input.ratio} onChange={(e) => setInput({ ...input, ratio: e.target.value as RatioId })}>
                 {RATIOS.map((r) => <option key={r.id} value={r.id}>{r.id} · {r.w} × {r.h}</option>)}
               </select>
             </Field>
             <Field label={t.seedLabel}>
               <div className="pc-seed">
-                <output className="seed" name="seed" data-output="seed" aria-live="polite">{input.seed}</output>
-                <button type="button" className="ss-secondary pc-seed-new" onClick={() => setInput({ ...input, seed: randomSeed() })}>{t.seedNew}</button>
+                <input data-tool-input="random" className="pc-seed-input" name="seed" inputMode="numeric" aria-describedby="pc-seed-hint" placeholder={t.seedPlaceholder} value={seedText}
+                  onChange={(e) => { setSeedText(e.target.value.replace(/[^0-9]/g, "").slice(0, 6)); if (!seedText) setInput({ ...input, seed: randomSeed() }); }} />
+                <button type="button" className="ss-secondary pc-seed-new" onClick={() => { setSeedText(""); setInput({ ...input, seed: randomSeed() }); }}>{t.seedNew}</button>
               </div>
             </Field>
           </Fields>
+          <p id="pc-seed-hint" className="ss-hint pc-fieldhint">{t.seedHint}</p>
           <PrimaryAction type="submit">
             {ready ? t.startReady : t.startEmpty}
           </PrimaryAction>

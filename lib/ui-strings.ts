@@ -19,6 +19,8 @@ const primary = {
   ratioLabel: "Aspect ratio",
   seedLabel: "Seed",
   seedNew: "New seed",
+  seedPlaceholder: "Leave blank for a random seed",
+  seedHint: "Same seed and prompt give the same picture again.",
   moreOptions: "More options",
   sizeLabel: "Size",
   sizeValue: "Long edge 512 px",

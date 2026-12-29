@@ -106,5 +106,6 @@ select:hover, .pc-tool select:hover{border-color:var(--text,var(--ss-text))}
 
 /* Seed row: the number and its button each take their own room. */
 .pc-seed{display:flex;align-items:center;gap:12px;min-block-size:44px;flex-wrap:wrap}
+.pc-seed .pc-seed-input{flex:1 1 8ch;min-inline-size:0;min-block-size:44px}
 .pc-seed .seed{margin:0;font-variant-numeric:tabular-nums;font-size:18px;min-inline-size:5ch}
 .pc-seed .pc-seed-new{flex:0 0 auto;white-space:nowrap}
