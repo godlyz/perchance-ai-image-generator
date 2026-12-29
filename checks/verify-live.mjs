@@ -42,7 +42,7 @@ async function driveTool(page, label, phone) {
   const prompt = page.locator("textarea[name=prompt]");
   const style = page.locator("select[name=style]");
   const ratio = page.locator("select[name=ratio]");
-  const seed = page.locator("output.seed");
+  const seed = page.locator("[data-tool-output] dd.seed");
   const start = page.locator("form.pc-form button[type=submit]");
   ok(`${label} inputs on first screen`, await page.evaluate(() => { const a = document.querySelector("textarea[name=prompt]").getBoundingClientRect(); const b = document.querySelector("form.pc-form button[type=submit]").getBoundingClientRect(); return a.top >= 0 && b.bottom <= window.innerHeight; }), "");
   // Not ready: a press answers by pointing at the empty field.
@@ -58,13 +58,14 @@ async function driveTool(page, label, phone) {
   for (const [s, r] of [["photorealistic", "16:9"], ["none", "4:3"], ["ink-sketch", "9:16"], ["pixel-art", "3:4"], ["oil-painting", "1:1"]]) {
     await style.selectOption(s);
     await ratio.selectOption(r);
+    const prev = await page.locator("[data-tool-output] .pc-card-prompt").textContent().catch(() => null);
     await start.click();
-    await page.waitForTimeout(150);
+    await page.waitForFunction((old) => { const el = document.querySelector("[data-tool-output] .pc-card-prompt"); return el && el.textContent && el.textContent !== old; }, prev, { timeout: 10000 }).catch(() => {});
     const e = expect(text, s, r);
     const got = await page.evaluate(() => ({
       full: document.querySelector("[data-tool-output] .pc-card-prompt")?.textContent ?? "",
       size: document.querySelector("[data-tool-output] .pc-figures dd")?.textContent ?? "",
-      words: document.querySelectorAll("[data-tool-output] .pc-figures dd")[1]?.textContent ?? "",
+      words: Number((document.querySelectorAll("[data-tool-output] .pc-figures dd")[1]?.textContent ?? "").replace(/[^0-9]/g, "")),
     }));
     ok(`${label} ${s}/${r}`, got.full === e.full && got.size === e.size && got.words === String(e.words), `${got.full} | ${got.size} | ${got.words}`);
   }

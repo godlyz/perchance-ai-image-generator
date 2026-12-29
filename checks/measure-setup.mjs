@@ -21,8 +21,9 @@ for (const [prompt, style, ratio] of CASES) {
   await page.locator("textarea[name=prompt]").fill(prompt);
   await page.locator("select[name=style]").selectOption(style);
   await page.locator("select[name=ratio]").selectOption(ratio);
+  const prev = await page.locator("[data-tool-output] .pc-card-prompt").textContent().catch(() => null);
   await page.locator("form.pc-form button[type=submit]").click();
-  await page.waitForTimeout(100);
+  await page.waitForFunction((old) => { const el = document.querySelector("[data-tool-output] .pc-card-prompt"); return el && el.textContent && el.textContent !== old; }, prev, { timeout: 10000 }).catch(() => {});
   const got = await page.evaluate(() => ({
     full: document.querySelector("[data-tool-output] .pc-card-prompt")?.textContent ?? "",
     size: document.querySelector("[data-tool-output] .pc-figures dd")?.textContent ?? "",
