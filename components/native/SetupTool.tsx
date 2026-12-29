@@ -69,7 +69,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
   const [seedText, setSeedText] = useState("");
   // Once started, the result follows the controls live (a new seed or style shows at once).
   const [started, setStarted] = useState(false);
-  const [state, setState] = useState<"idle" | "error" | "success">("idle");
+  const [state, setState] = useState<"idle" | "error" | "success" | "working">("idle");
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
   const [notice, setNotice] = useState("");
   const undo = useRef<SetupInput | null>(null);
@@ -86,9 +86,10 @@ export function SetupTool({ t }: { t: UiStrings }) {
       promptRef.current?.focus();
       return;
     }
+    setState("working");
     setStarted(true);
-    setState("success");
     setCopied("idle");
+    setTimeout(() => setState((s) => (s === "working" ? "success" : s)), 250);
   };
 
   const copy = async () => {
@@ -110,8 +111,9 @@ export function SetupTool({ t }: { t: UiStrings }) {
     setInput(next);
     setSeedText(String(sample.seed));
     setStarted(true);
-    setState("success");
+    setState("working");
     setCopied("idle");
+    setTimeout(() => setState((s) => (s === "working" ? "success" : s)), 250);
     setNotice(t.sampleLoaded);
   };
 
@@ -142,11 +144,11 @@ export function SetupTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
-    <div data-capability="generate-image" data-operation="tool-spec" data-state={setup ? "success" : state === "error" ? "error" : "idle"} data-error={state === "error" ? "empty_prompt" : undefined} className="pc-capability">
+    <div data-capability="generate-image" data-operation="tool-spec" data-state={state === "working" ? "working" : setup ? "success" : state === "error" ? "error" : "idle"} data-error={state === "error" ? "empty_prompt" : undefined} className="pc-capability">
     <ToolFrame
       id="tool"
       label={t.toolLabel}
-      state={started ? "success" : state === "error" ? "error" : "idle"}
+      state={state === "working" ? "working" : started ? "success" : state === "error" ? "error" : "idle"}
       error={state === "error" ? "empty_prompt" : undefined}
       input={
         <form className="pc-form pc-tool" onSubmit={(e) => { e.preventDefault(); start(); }}>
@@ -176,7 +178,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
             </Field>
           </Fields>
           <p id="pc-seed-hint" className="ss-hint pc-fieldhint">{t.seedHint}</p>
-          <PrimaryAction type="submit">
+          <PrimaryAction type="submit" data-jtbd-action>
             {ready ? t.startReady : t.startEmpty}
           </PrimaryAction>
           {ready ? null : <p className="pc-notready">{t.startHint}</p>}
