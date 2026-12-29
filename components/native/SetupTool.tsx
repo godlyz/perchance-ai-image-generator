@@ -22,11 +22,11 @@ export const STYLES = [
 export type StyleId = (typeof STYLES)[number]["id"];
 
 export const RATIOS = [
-  { id: "1:1", w: 512, h: 512 },
-  { id: "4:3", w: 512, h: 384 },
-  { id: "3:4", w: 384, h: 512 },
-  { id: "16:9", w: 512, h: 288 },
-  { id: "9:16", w: 288, h: 512 },
+  { id: "1:1", w: 512, h: 512, label: "Square" },
+  { id: "4:3", w: 512, h: 384, label: "Landscape" },
+  { id: "3:4", w: 384, h: 512, label: "Portrait" },
+  { id: "16:9", w: 512, h: 288, label: "Wide" },
+  { id: "9:16", w: 288, h: 512, label: "Tall" },
 ] as const;
 export type RatioId = (typeof RATIOS)[number]["id"];
 
@@ -148,6 +148,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
+    <>
     <div data-capability="generate-image" data-operation="tool-spec" data-state={state === "working" ? "working" : setup ? "success" : state === "error" ? "error" : "idle"} data-error={state === "error" ? "empty_prompt" : undefined} className="pc-capability">
     <ToolFrame
       id="tool"
@@ -170,7 +171,7 @@ export function SetupTool({ t }: { t: UiStrings }) {
             </Field>
             <Field label={t.ratioLabel}>
               <select data-tool-input="ar" name="ratio" aria-label={t.ratioLabel} value={input.ratio} onChange={(e) => setInput({ ...input, ratio: e.target.value as RatioId })}>
-                {RATIOS.map((r) => <option key={r.id} value={r.id}>{r.id} · {r.w} × {r.h}</option>)}
+                {RATIOS.map((r) => <option key={r.id} value={r.id}>{r.label} · {r.w} × {r.h}</option>)}
               </select>
             </Field>
             <Field label={t.seedLabel}>
@@ -186,17 +187,18 @@ export function SetupTool({ t }: { t: UiStrings }) {
             {ready ? t.startReady : t.startEmpty}
           </PrimaryAction>
           {ready ? null : <p className="pc-notready">{t.startHint}</p>}
+          {!started ? <button type="button" className="pc-link pc-example" data-shipsite-example onClick={() => trySample("barn")}>{t.tryExample}</button> : null}
         </form>
       }
       result={result}
-      options={<p className="pc-size">{t.sizeLabel}: {t.sizeValue}</p>}
-      optionsLabel={t.moreOptions}
-    >
-      <ToolResults title={t.samplesTitle}
-        samples={SAMPLES.map((s) => ({ id: s.id, label: s.prompt,
-          before: <p className="pc-before">{s.prompt}</p>, result: <SetupCard setup={buildSetup(s)} t={t} /> }))}
-        labels={{ sample: t.sample, before: t.before, result: t.result, tryIt: t.tryIt }} onTry={trySample} />
-    </ToolFrame>
+    />
     </div>
+    {SAMPLES.map((s) => (
+      <ToolResults key={s.id} title={s.prompt}
+        samples={[{ id: s.id, label: s.prompt,
+          before: <p className="pc-before">{s.prompt}</p>, result: <SetupCard setup={buildSetup(s)} t={t} /> }]}
+        labels={{ sample: t.sample, before: t.before, result: t.result, tryIt: t.tryIt }} onTry={trySample} />
+    ))}
+    </>
   );
 }

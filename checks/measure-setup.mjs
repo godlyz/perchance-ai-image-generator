@@ -3,14 +3,14 @@ import { chromium } from "playwright";
 
 const base = process.env.SHIPSITE_URL;
 if (!base) { console.error("SHIPSITE_URL is required"); process.exit(1); }
-const STYLES = { none: "", photo: "photorealistic photograph", ink: "ink sketch on paper", anime: "anime illustration", watercolour: "watercolour painting", render: "3D render" };
+const STYLES = { none: "", photorealistic: "photorealistic photograph", "ink-sketch": "ink sketch on paper", anime: "anime illustration", "pixel-art": "pixel art", "oil-painting": "oil painting on canvas" };
 const RATIOS = { "1:1": [512, 512], "4:3": [512, 384], "3:4": [384, 512], "16:9": [512, 288], "9:16": [288, 512] };
 const CASES = [
-  ["A red barn at golden hour", "photo", "16:9"],
-  ["  a fox   asleep under a pine tree ", "ink", "1:1"],
+  ["A red barn at golden hour", "photorealistic", "16:9"],
+  ["  a fox   asleep under a pine tree ", "ink-sketch", "1:1"],
   ["A girl with a yellow umbrella waiting at a tram stop in the rain", "anime", "9:16"],
   ["Harbour cranes at night, sodium lamps", "none", "4:3"],
-  ["Steaming bowl of ramen seen from above", "render", "3:4"],
+  ["Steaming bowl of ramen seen from above", "pixel-art", "3:4"],
 ];
 const lines = [];
 const browser = await chromium.launch();

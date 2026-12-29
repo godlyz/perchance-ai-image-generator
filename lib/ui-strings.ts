@@ -51,6 +51,7 @@ const primary = {
   before: "What you type",
   result: "What you get",
   tryIt: "Try this sample",
+  tryExample: "Use an example prompt",
 
   // Page chrome
   skipToContent: "Skip to content",

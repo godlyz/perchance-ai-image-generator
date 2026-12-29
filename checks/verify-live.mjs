@@ -27,7 +27,7 @@ function watch(page) {
 }
 const widthOk = (page, label) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).then((d) => { if (d > 1) overflow.push(`${label}:${d}`); return d <= 1; });
 
-const STYLES = { none: "", photo: "photorealistic photograph", ink: "ink sketch on paper", anime: "anime illustration", watercolour: "watercolour painting", render: "3D render" };
+const STYLES = { none: "", "oil-painting": "oil painting on canvas", "ink-sketch": "ink sketch on paper", anime: "anime illustration", "pixel-art": "pixel art", photorealistic: "photorealistic photograph", "oil-painting": "oil painting on canvas", "pixel-art": "pixel art" };
 const RATIOS = { "1:1": [512, 512], "4:3": [512, 384], "3:4": [384, 512], "16:9": [512, 288], "9:16": [288, 512] };
 const expect = (prompt, style, ratio) => {
   const p = prompt.trim().replace(/\s+/g, " ");
@@ -55,7 +55,7 @@ async function driveTool(page, label, phone) {
     : "A red barn at golden hour, long shadows, a dusty lane and a lone oak behind it";
   await prompt.fill(text);
   ok(`${label} prompt typed`, (await prompt.inputValue()) === text, "");
-  for (const [s, r] of [["photo", "16:9"], ["none", "4:3"], ["ink", "9:16"], ["watercolour", "3:4"], ["anime", "1:1"]]) {
+  for (const [s, r] of [["photorealistic", "16:9"], ["none", "4:3"], ["ink-sketch", "9:16"], ["pixel-art", "3:4"], ["oil-painting", "1:1"]]) {
     await style.selectOption(s);
     await ratio.selectOption(r);
     await start.click();
