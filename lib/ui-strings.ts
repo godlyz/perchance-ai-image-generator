@@ -1,33 +1,80 @@
 // The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Page copy lives in content/*.json; a tool's labels, buttons, states and the
+// chrome's own words come from here, by key.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Header and footer
+  menuLabel: "Menu",
+  accountLabel: "Account",
+  freePlanNote: "Free plan",
+
+  // Tool: labels
+  toolLabel: "Image generation setup",
+  promptLabel: "Describe your picture",
+  promptPlaceholder: "A red barn at golden hour, long shadows, a dusty lane",
+  styleLabel: "Style",
+  styleNone: "None",
+  ratioLabel: "Aspect ratio",
+  seedLabel: "Seed",
+  seedNew: "New seed",
+  moreOptions: "More options",
+  sizeLabel: "Size",
+  sizeValue: "Long edge 512 px",
+
+  // Tool: states
+  startEmpty: "Write a prompt first",
+  startReady: "Build my prompt",
+  startAgain: "Update setup",
+  errorEmpty: "Write a prompt first: one line about what should be in the picture.",
+  promptHint: "One to two sentences. Say the subject, the light and the mood.",
+
+  // Tool: result
+  resultTitle: "Your setup",
+  fullPrompt: "Full prompt",
+  pixelSize: "Pixel size",
+  seed: "Seed",
+  words: "words",
+  copy: "Copy prompt",
+  copied: "Copied",
+  copyFailed: "Copy failed: select the prompt text and copy it by hand.",
+  undo: "Undo sample",
+  sampleLoaded: "Sample loaded. Undo brings back your own text.",
+
+  // Samples
+  samplesTitle: "See what a setup looks like",
+  sample: "sample",
+  before: "What you type",
+  result: "What you get",
+  tryIt: "Try this sample",
+
+  // Page chrome
+  skipToContent: "Skip to content",
+  salesClosed: "Checkout is not open yet, so nothing can be bought today. The plans are listed here as they will be sold.",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  billingPeriod: "Billing period",
+  perMonth: "per month",
+  comingSoon: "Coming soon",
+
+  // Contact form
+  emailLabel: "Email for the reply",
+  messageLabel: "Your message",
+  messagePlaceholder: "What went wrong, or what do you need?",
+  send: "Send message",
+  sending: "Sending…",
+  sent: "Your message is stored. We reply to the email you gave.",
+  sendFailed: "The message was not stored. Check both fields and send again.",
+  contactInvalid: "Add an email address and a message.",
+  contactUnavailable: "The contact form is not connected at the moment. Please try again later.",
+  copyPrompt: "Copy prompt",
+  generateFree: "Generate an image free",
+  contactPrivacy: "Only your email and message are stored, to reply to you.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
@@ -38,17 +85,17 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots. */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
+/** A number as this language writes it. */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+/** A price in its own currency, as this language writes it. */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

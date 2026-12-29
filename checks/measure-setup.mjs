@@ -1,0 +1,38 @@
+// The setup the page computes, recomputed independently for several inputs.
+import { chromium } from "playwright";
+
+const base = process.env.SHIPSITE_URL;
+if (!base) { console.error("SHIPSITE_URL is required"); process.exit(1); }
+const STYLES = { none: "", photo: "photorealistic photograph", ink: "ink sketch on paper", anime: "anime illustration", watercolour: "watercolour painting", render: "3D render" };
+const RATIOS = { "1:1": [512, 512], "4:3": [512, 384], "3:4": [384, 512], "16:9": [512, 288], "9:16": [288, 512] };
+const CASES = [
+  ["A red barn at golden hour", "photo", "16:9"],
+  ["  a fox   asleep under a pine tree ", "ink", "1:1"],
+  ["A girl with a yellow umbrella waiting at a tram stop in the rain", "anime", "9:16"],
+  ["Harbour cranes at night, sodium lamps", "none", "4:3"],
+  ["Steaming bowl of ramen seen from above", "render", "3:4"],
+];
+const lines = [];
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(base + "/", { waitUntil: "load" });
+await page.locator("textarea[name=prompt]").waitFor();
+for (const [prompt, style, ratio] of CASES) {
+  await page.locator("textarea[name=prompt]").fill(prompt);
+  await page.locator("select[name=style]").selectOption(style);
+  await page.locator("select[name=ratio]").selectOption(ratio);
+  await page.locator("form.pc-form button[type=submit]").click();
+  await page.waitForTimeout(100);
+  const got = await page.evaluate(() => ({
+    full: document.querySelector("[data-tool-output] .pc-card-prompt")?.textContent ?? "",
+    size: document.querySelector("[data-tool-output] .pc-figures dd")?.textContent ?? "",
+    words: Number(document.querySelectorAll("[data-tool-output] .pc-figures dd")[1]?.textContent ?? -1),
+  }));
+  const p = prompt.trim().replace(/\s+/g, " ");
+  const full = STYLES[style] ? `${p}, ${STYLES[style]}` : p;
+  const pass = got.full === full && got.size === RATIOS[ratio].join(" × ") && got.words === p.split(" ").length;
+  lines.push({ name: `setup ${style} ${ratio}`, ok: pass, value: got.words, unit: "words", detail: `${got.size}; prompt ${got.full === full ? "matches" : "DIFFERS"}` });
+}
+await browser.close();
+for (const l of lines) console.log("MEASURE " + JSON.stringify(l));
+process.exit(lines.every((l) => l.ok) ? 0 : 1);

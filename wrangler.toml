@@ -38,7 +38,13 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "perchance-ai-image-generator-db-preview"
+database_id = "5a8f9247-3148-4116-8150-06883e916d5b"
+
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_752bfe4e-8c0"
 NEXT_PUBLIC_SITE_URL = "https://prj-752bfe4e-8c0-perchance-ai-im.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -58,6 +64,12 @@ enabled = true
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "perchance-ai-image-generator-db"
+database_id = "b941938b-8fd8-47c3-89fd-9b7f23e5fbf4"
+
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_752bfe4e-8c0"
 NEXT_PUBLIC_SITE_URL = "https://prj-752bfe4e-8c0-perchance-ai-im.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"

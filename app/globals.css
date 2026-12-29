@@ -43,3 +43,12 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Contact */
+.pc-contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--ss-gap,32px);align-items:start;padding-block:var(--ss-section-gap,48px)}
+.pc-form{display:grid;gap:var(--ss-gap-2,12px);background:var(--ss-surface);padding:var(--ss-pad,24px);border-radius:var(--ss-radius)}
+.pc-form label{font-weight:600}
+.pc-form input,.pc-form textarea{width:100%;font:inherit;color:var(--ss-text);background:var(--ss-field,var(--ss-ground));border:1px solid var(--ss-edge);border-radius:calc(var(--ss-radius) - 8px);padding:12px 14px}
+.pc-form input:focus-visible,.pc-form textarea:focus-visible{outline:2px solid var(--ss-accent);outline-offset:2px}
+.pc-fieldhint{margin:0;font-size:14px;opacity:.8}
+@media (max-width:760px){.pc-contact{grid-template-columns:1fr}}
