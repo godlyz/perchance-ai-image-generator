@@ -1,0 +1,79 @@
+{
+  "title": "Contact – Perchance AI Image Generator",
+  "description": "Write to the owner of this site about a wrong result, a plan or billing, or your data. What to include in your message, and what this site cannot help with.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page to write to the owner of this site. Every message is read and answered, usually within two working days. The more you include of what is listed below, the sooner it can be acted on.",
+  "ctas": [
+    {
+      "label": "Generate an image",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "Pick the kind of message that fits and add what it lists.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the prompt, the seed shown under the picture and the plan you were on (free or paid). Say what you expected instead, and add the picture if you kept it."
+        },
+        {
+          "title": "The tool does not start",
+          "body": "Name your browser and version, your device, and the exact message on screen. A screenshot of the error helps most."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Give the email you bought with, the plan's name and the date of the charge. Never send card numbers; the payment provider holds those, not this site."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Give the email of the account concerned and say what you want removed. What is kept, and for how long, is on the [privacy policy](/privacy/) page."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some requests belong elsewhere.",
+      "items": [
+        {
+          "title": "Accounts or images on perchance.org",
+          "body": "This is an independent site with no access to accounts, galleries or settings on perchance.org. Ask there for those."
+        },
+        {
+          "title": "A picture you did not save",
+          "body": "Free pictures exist only in your browser and are not kept on the site, so an unsaved one cannot be recovered. How long paid pictures are kept is on the [pricing](/pricing/) page."
+        },
+        {
+          "title": "Rewriting your prompt",
+          "body": "Messages are for problems with the site, the plans and your data. There is no prompt-writing service behind the form."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Perchance AI Image Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Article",
+        "headline": "Contact",
+        "author": {
+          "@id": "https://site.example/#organization"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "mainEntityOfPage": "https://site.example/contact/"
+      }
+    ]
+  }
+}

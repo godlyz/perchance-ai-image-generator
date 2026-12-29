@@ -1,0 +1,246 @@
+{
+  "title": "Perchance AI Image Generator – Free, No Sign-Up",
+  "description": "Type a sentence and get an image in your browser. Free, no sign-up, no daily count, and nothing you type is uploaded. Each picture keeps its prompt and seed.",
+  "h1": "Perchance AI Image Generator",
+  "heroText": "Type a line, press one button and get a picture: free, with no sign-up and no daily count. It is text to image on your own device, so nothing you type is uploaded, and the result is shown with the prompt and seed that made it.",
+  "ctas": [
+    {
+      "label": "Generate an image",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "There is one box to fill and one button to press. Everything after that happens on your side of the screen.",
+      "steps": [
+        {
+          "title": "Write what you want",
+          "body": "Describe the subject, the setting and the light in plain words. A style preset is optional: it leans the whole picture toward one look, such as a photo or an illustration."
+        },
+        {
+          "title": "Set the shape",
+          "body": "The aspect ratio decides whether the picture is square, wide or tall, so it fits a post, a banner or a phone screen without cropping."
+        },
+        {
+          "title": "Wait for it",
+          "body": "The first picture pauses while a small open model loads into your browser; later ones are quicker. A progress bar shows how far along it is and the page stays usable."
+        },
+        {
+          "title": "Keep the result",
+          "body": "Your picture appears with its prompt and its seed, the number that makes the same prompt give the same picture again. From there you can save it to your device as you would any picture in a browser."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What a free image looks like",
+      "body": "A model small enough to live in a browser is fast to start and light on detail. These are the honest limits before you press the button.",
+      "items": [
+        {
+          "title": "Size",
+          "body": "Pictures are at most 512 pixels on each side. That is enough for a post, a mock-up or a placeholder, and soft if you print it large."
+        },
+        {
+          "title": "Speed",
+          "body": "A desktop with a graphics chip is quick once the model has loaded. A phone takes longer, and the first picture on any device waits for the model."
+        },
+        {
+          "title": "Detail",
+          "body": "Small text inside the picture, hands and crowded scenes are where a small model slips. Shorter, concrete prompts usually do better."
+        },
+        {
+          "title": "Browser",
+          "body": "It needs a recent desktop or mobile browser with hardware acceleration switched on. Where the browser cannot run it, the page says so instead of showing a blank frame."
+        },
+        {
+          "title": "Why it can run here",
+          "body": "One-step models of this kind have been measured in a browser at about a third of a second per picture on a fast desktop graphics chip ([open benchmark report](https://github.com/leehack/llamadart/issues/969)), and browser text to image of this type keeps all processing on the device ([model card](https://huggingface.co/Zhare-AI/sd-1-5-webgpu))."
+        }
+      ]
+    },
+    {
+      "id": "free-and-terms",
+      "title": "Free, private and yours to use",
+      "body": "The free tier has no account, no daily count and no ads. It can afford to be free because your own hardware does the drawing.",
+      "items": [
+        {
+          "title": "Commercial use",
+          "body": "The pictures you make are yours to use in personal and commercial projects under the [terms of service](/terms/). This site claims no ownership of them."
+        },
+        {
+          "title": "Privacy",
+          "body": "On the free path your prompt and your picture never leave your device. What a paid plan sends, and what is kept, is on the [privacy policy](/privacy/) page."
+        },
+        {
+          "title": "An independent site",
+          "body": "This site is independent and not affiliated with perchance.org. The name is used only because it is the phrase people search for."
+        },
+        {
+          "title": "When paying makes sense",
+          "body": "The [paid plans](/pricing/) send your prompt to a stronger cloud model for sharper pictures, and let several prompts run at once."
+        },
+        {
+          "title": "If something goes wrong",
+          "body": "When no picture arrives or it looks broken, write through the [contact page](/contact/) with your prompt and your browser."
+        }
+      ]
+    },
+    {
+      "id": "prompt-tips",
+      "title": "Writing a prompt that works",
+      "body": "A small model reads short, concrete sentences better than long ones.",
+      "items": [
+        {
+          "title": "Name the subject first",
+          "body": "Open with what the picture is of. A red barn, a ceramic mug, a woman reading: the model builds the rest around that first idea."
+        },
+        {
+          "title": "Add light and mood",
+          "body": "One phrase about light does more than three adjectives. Golden hour, overcast, neon at night: each changes the whole picture."
+        },
+        {
+          "title": "Keep it to a sentence or two",
+          "body": "Around fifteen to twenty-five words is the sweet spot. Every extra clause competes with the subject for attention."
+        },
+        {
+          "title": "Change one thing at a time",
+          "body": "If a picture is nearly right, keep its seed and alter a single phrase. That way you can see which word made the difference."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Short answers on getting started and on what this free perchance ai generator can and cannot do. Anything else, ask on the [contact page](/contact/)."
+    },
+    {
+      "id": "start-now",
+      "title": "Ready for your first picture?",
+      "body": "The box at the top of this page is all you need."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. Everything runs in the page in your browser, on a computer or a phone. There is no app to download, no extension and no account to create before your first image."
+    },
+    {
+      "question": "How long does the first image take?",
+      "answer": "The very first picture waits while the model files are fetched into your browser, which can take a while on a slow connection. A progress bar shows it. Your browser keeps those files, so later visits skip most of that wait."
+    },
+    {
+      "question": "Can I add a reference image?",
+      "answer": "Not in this version. The tool works from words alone; it cannot copy a face, a character or a pose from a picture you upload. For now, describe what you want in the prompt instead."
+    },
+    {
+      "question": "Can I run several prompts at once?",
+      "answer": "On the free path one image is made at a time, because each request uses your whole device. Running three prompts at once is part of the Studio plan on the pricing page."
+    },
+    {
+      "question": "Why don't my pictures match the perchance.org generator?",
+      "answer": "It is a different model drawing them. This perchance image generator uses a small open model inside your browser, so the same prompt gives a different picture here, with different strengths in faces, hands and text."
+    },
+    {
+      "question": "Does it make adult content?",
+      "answer": "No. It is built for ordinary pictures: characters, places, products, illustrations and ideas to share. There is no adult mode, and prompts for it are not supported."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Perchance AI Image Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "Perchance AI Image Generator",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Perchance AI Image Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free text to image generator that runs in the visitor's browser with no sign-up, showing each picture with its prompt and seed.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything runs in the page in your browser, on a computer or a phone. There is no app to download, no extension and no account to create before your first image."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the first image take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The very first picture waits while the model files are fetched into your browser, which can take a while on a slow connection. A progress bar shows it. Your browser keeps those files, so later visits skip most of that wait."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add a reference image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in this version. The tool works from words alone; it cannot copy a face, a character or a pose from a picture you upload. For now, describe what you want in the prompt instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run several prompts at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the free path one image is made at a time, because each request uses your whole device. Running three prompts at once is part of the Studio plan on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why don't my pictures match the perchance.org generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a different model drawing them. This perchance image generator uses a small open model inside your browser, so the same prompt gives a different picture here, with different strengths in faces, hands and text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it make adult content?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is built for ordinary pictures: characters, places, products, illustrations and ideas to share. There is no adult mode, and prompts for it are not supported."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

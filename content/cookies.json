@@ -1,0 +1,61 @@
+{
+  "title": "Cookie Policy – Perchance AI Image Generator",
+  "description": "Which cookies Perchance AI Image Generator sets (only a sign-in session), which the payment processor sets, and how to block them.",
+  "h1": "Cookie policy",
+  "heroText": "Which cookies this site sets, which the payment processor sets, and what changes if you block them.",
+  "ctas": [
+    {
+      "label": "Generate an image free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-cookie-this-site-sets",
+      "title": "The cookie this site sets",
+      "body": "When you sign in after a purchase, a session cookie remembers on your browser that you are signed in, so the site knows which allowance is yours. It holds no email address or payment details and goes away when you sign out."
+    },
+    {
+      "id": "what-the-payment-processor-sets",
+      "title": "What the payment processor sets",
+      "body": "Checkout opens on the payment processor's own pages, which set their own cookies to keep the session and check for fraud. Those follow the processor's policy rather than this one."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "",
+      "items": [
+        {
+          "title": "Block or clear",
+          "body": "Blocking cookies keeps the free tool working; you would just need to sign in again on each visit after buying a plan."
+        },
+        {
+          "title": "No advertising",
+          "body": "The site sets no advertising or cross-site tracking cookies. What it holds about you otherwise is described in the [privacy policy](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie policy",
+    "description": "Which cookies Perchance AI Image Generator sets (only a sign-in session), which the payment processor sets, and how to block them.",
+    "datePublished": "2026-12-29",
+    "author": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://site.example/cookies/"
+    }
+  }
+}
