@@ -1,0 +1,79 @@
+{
+  "title": "Refund Policy – Perchance AI Image Generator",
+  "description": "How cancellations and refunds work for Pro, Studio and the 7-Day Pass, including when money comes back for an undelivered cloud image.",
+  "h1": "Refund policy",
+  "heroText": "Plans can be cancelled at any time, and a cloud image you paid for but never received is refunded. Here is what that means for each plan.",
+  "ctas": [
+    {
+      "label": "See the plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "ending-a-plan",
+      "title": "Ending a plan",
+      "body": "",
+      "items": [
+        {
+          "title": "Pro and Studio, monthly or yearly",
+          "body": "Nothing further is charged after you cancel, and the cloud images left in your allowance stay available until the month or year you already paid for ends."
+        },
+        {
+          "title": "7-Day Pass",
+          "body": "One payment that lasts 7 days and never renews, so there is nothing to cancel."
+        },
+        {
+          "title": "After a plan ends",
+          "body": "The free tool keeps working on your device with no plan, as described in the [terms of service](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "when-money-comes-back",
+      "title": "When money comes back",
+      "body": "",
+      "items": [
+        {
+          "title": "Not delivered",
+          "body": "A cloud image that never arrives is not what you paid for. The charge is refunded to the card you paid with; your bank sets how long that takes."
+        },
+        {
+          "title": "Delivered",
+          "body": "The plans sell cloud images, not one particular picture. An image that arrives has been delivered, even if it is not the one you hoped for."
+        },
+        {
+          "title": "A wrong or duplicate purchase",
+          "body": "Write and say what happened, with the details listed below."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Use the [contact form](/contact/) and include four things: the email you paid with, the plan name, the date of the charge and which images did not arrive. You will get a reply from the owner, who reads every message that comes in."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund policy",
+    "description": "How cancellations and refunds work for Pro, Studio and the 7-Day Pass, including when money comes back for an undelivered cloud image.",
+    "datePublished": "2026-12-29",
+    "author": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://site.example/refund/"
+    }
+  }
+}

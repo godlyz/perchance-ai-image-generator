@@ -1,0 +1,72 @@
+{
+  "title": "Privacy Policy – Perchance AI Image Generator",
+  "description": "What stays on your device when you generate free, what each cloud image sends to the server, and how payments and contact messages are handled.",
+  "h1": "Privacy policy",
+  "heroText": "This page says what leaves your device, what stays on it, and who reads what you send. It is short because the site collects little.",
+  "ctas": [
+    {
+      "label": "Generate an image free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-stays-on-your-device",
+      "title": "What stays on your device",
+      "body": "The free [image generator](/) runs in your browser on your own device. Your prompt, the style preset, the aspect ratio and the seed are turned into a picture there, and that picture file is never uploaded."
+    },
+    {
+      "id": "what-a-cloud-image-sends",
+      "title": "What a cloud image sends",
+      "body": "Each cloud image sends the prompt you typed, with the settings you chose for it, to this site's server, which hands the request to a stronger cloud model and returns the picture. The request is text only: the tool takes no reference image.",
+      "items": [
+        {
+          "title": "How it is used",
+          "body": "The prompt is used to make your image and to count that image against your plan. It is not sold or shared with advertisers."
+        }
+      ]
+    },
+    {
+      "id": "accounts-payments-messages",
+      "title": "Accounts, payments and messages",
+      "body": "There is no sign up for free use, so the site holds nothing about you until you buy a plan. Buying creates an account under the email you check out with.",
+      "items": [
+        {
+          "title": "Payment",
+          "body": "Card details go to the payment processor, never to this site. The site receives confirmation of the purchase and which plan it was for."
+        },
+        {
+          "title": "Messages",
+          "body": "What you write through the contact form is kept by the site so its owner can answer it. The owner reads every message personally."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-your-choices",
+      "title": "Cookies and your choices",
+      "body": "The site sets no advertising cookies; the one cookie it needs is described on the [cookie page](/cookies/). To ask what is held about you, or to have it deleted, [write through the contact form](/contact/); the rules for using the site are in the [terms of service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "description": "What stays on your device when you generate free, what each cloud image sends to the server, and how payments and contact messages are handled.",
+    "datePublished": "2026-12-29",
+    "author": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://site.example/privacy/"
+    }
+  }
+}

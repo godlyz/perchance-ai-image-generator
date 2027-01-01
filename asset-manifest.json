@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/entities/largest-picture.svg",
+    "/images/entities/prompts-running-at-once.svg",
+    "/images/entities/place-in-the-queue.svg",
+    "/images/entities/runs-on-an-old-phone-or-laptop.svg",
+    "/images/entities/pictures-kept-on-the-site.svg",
+    "/images/entities/account-needed.svg",
+    "/images/entities/renews.svg",
+    "/images/entities/unused-images-carry-over.svg"
+  ],
+  "missing": []
+}

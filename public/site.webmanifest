@@ -1,0 +1,16 @@
+{
+  "name": "Perchance AI Image Generator",
+  "short_name": "Perchance AI Image Gener",
+  "description": "Generate images from a text prompt in your browser. Free, no sign-up, no ads, with clear commercial-use terms.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1e1b18",
+  "theme_color": "#1e1b18",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

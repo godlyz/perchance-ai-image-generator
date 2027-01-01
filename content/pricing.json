@@ -1,0 +1,282 @@
+{
+  "title": "Pricing – Perchance AI Image Generator",
+  "description": "Free browser generation with no sign-up, or paid plans with a stronger cloud model: Pro and Studio monthly or yearly, and a 7-Day Pass for one project.",
+  "h1": "Pricing",
+  "heroText": "The plans here are for people who keep coming back to make images: hobby creators who want sharper pictures than their own device can draw, and small businesses that need a batch for a campaign. The free tool stays free whichever you choose.",
+  "ctas": [
+    {
+      "label": "Generate free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Billing opens on monthly; the yearly cards are the same two plans paid once a year.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. For anyone who wants one image now. Pictures are made on your own device with no sign-in, using the optional style preset and aspect ratio, at most 512 pixels on each side, with prompt and seed shown. Button: Generate free."
+        },
+        {
+          "title": "Pro",
+          "body": "Recommended. For hobby creators who want their pictures sharper than a phone or laptop can manage. $10 a month. Every image comes from a stronger cloud model, on any phone or old laptop, nothing to install. Button: Start Pro."
+        },
+        {
+          "title": "Pro, billed yearly",
+          "body": "$8 a month, save 20% against $120 paid monthly, billed $96 a year. The same plan as Pro for people who will still be making images next year. Button: Start Pro yearly."
+        },
+        {
+          "title": "Studio",
+          "body": "For creators who make images every day. $20 a month for 260 cloud images, three prompts running at once, first in line in the queue, pictures kept for longer. Everything in Pro is included. Button: Start Studio."
+        },
+        {
+          "title": "Studio, billed yearly",
+          "body": "$15 a month, save 25% against $240 paid monthly, billed $180 a year. Studio for the year, for people who never want to think about renewing. Button: Start Studio yearly."
+        },
+        {
+          "title": "7-Day Pass",
+          "body": "For one weekend or one project, with no subscription. $7, once. A hundred cloud images to use within a week, the same cloud model as Pro, and it ends on its own. Button: Buy the 7-Day Pass."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Free images are made by your own device; every paid plan makes them on the site's servers with a stronger cloud model.",
+      "table": {
+        "caption": "Plan by plan",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "7-Day Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Largest picture",
+              "Up to 512 px wide",
+              "Up to 1024 px wide",
+              "Up to 1024 px wide"
+            ]
+          },
+          {
+            "cells": [
+              "Prompts running at once",
+              "One",
+              "One",
+              "Three"
+            ]
+          },
+          {
+            "cells": [
+              "Place in the queue",
+              "No queue",
+              "Standard",
+              "Priority"
+            ]
+          },
+          {
+            "cells": [
+              "Runs on an old phone or laptop",
+              "Needs a recent browser",
+              "Yes, nothing to install",
+              "Yes, nothing to install"
+            ]
+          },
+          {
+            "cells": [
+              "Pictures kept on the site",
+              "Not kept",
+              "30 days",
+              "90 days"
+            ]
+          },
+          {
+            "cells": [
+              "Account needed",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Renews",
+              "Never",
+              "Monthly or yearly",
+              "Monthly or yearly"
+            ]
+          },
+          {
+            "cells": [
+              "Unused images carry over",
+              "Not applicable",
+              "No",
+              "No"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How charges, cancellations and refunds work; the rules themselves are on the [refund policy](/refund/) and [terms of service](/terms/) pages."
+    },
+    {
+      "id": "trust",
+      "title": "Payment",
+      "body": "Card, Apple Pay, Google Pay, Alipay and WeChat Pay where your account offers them. Any tax is shown by the checkout before you pay."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What will I be charged, and how often?",
+      "answer": "The large figure on a card is what you pay today. A monthly plan charges the same amount on the same date each month until you cancel. A yearly plan charges once a year. The 7-Day Pass is one payment that never renews."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Open your plan in the tool and choose cancel, or write through the contact page with the email you bought with. You keep the plan's images until the end of the period you already paid for; nothing is charged after that."
+    },
+    {
+      "question": "Do unused images carry over?",
+      "answer": "No. Each paid plan's images last for its own period: a month for Pro and Studio, seven days for the pass. When the period renews, the count starts again from the plan's full allowance."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds are decided by the rules on the refund policy page, so read it before you buy. To ask for one, write through the contact page with the email you paid with and the date of the charge."
+    },
+    {
+      "question": "Which payment methods can I use?",
+      "answer": "Card, Apple Pay, Google Pay, Alipay and WeChat Pay, where your payment account offers them. Your card details go to the payment provider, never to this site, and any tax is shown before you confirm."
+    },
+    {
+      "question": "Is there a free trial of the cloud model?",
+      "answer": "No. Free use always runs on your own device, and the [free tool](/) is the way to try before paying. Every paid plan includes the cloud model from its first image, so there is nothing extra to unlock."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Perchance AI Image Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (web browser)",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "10",
+            "priceCurrency": "USD",
+            "description": "Pro, $10 a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro, billed yearly",
+            "price": "96",
+            "priceCurrency": "USD",
+            "description": "Pro yearly, $96 a year"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "20",
+            "priceCurrency": "USD",
+            "description": "Studio, $20 a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio, billed yearly",
+            "price": "180",
+            "priceCurrency": "USD",
+            "description": "Studio yearly, $180 a year"
+          },
+          {
+            "@type": "Offer",
+            "name": "7-Day Pass",
+            "price": "7",
+            "priceCurrency": "USD",
+            "description": "7-Day Pass, $7 once"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What will I be charged, and how often?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The large figure on a card is what you pay today. A monthly plan charges the same amount on the same date each month until you cancel. A yearly plan charges once a year. The 7-Day Pass is one payment that never renews."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open your plan in the tool and choose cancel, or write through the contact page with the email you bought with. You keep the plan's images until the end of the period you already paid for; nothing is charged after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do unused images carry over?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each paid plan's images last for its own period: a month for Pro and Studio, seven days for the pass. When the period renews, the count starts again from the plan's full allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds are decided by the rules on the refund policy page, so read it before you buy. To ask for one, write through the contact page with the email you paid with and the date of the charge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which payment methods can I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Card, Apple Pay, Google Pay, Alipay and WeChat Pay, where your payment account offers them. Your card details go to the payment provider, never to this site, and any tax is shown before you confirm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free trial of the cloud model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Free use always runs on your own device, and the free tool is the way to try before paying. Every paid plan includes the cloud model from its first image, so there is nothing extra to unlock."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

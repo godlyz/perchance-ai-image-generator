@@ -1,0 +1,93 @@
+{
+  "title": "Terms of Service – Perchance AI Image Generator",
+  "description": "The terms for using Perchance AI Image Generator: free use on your device, paid cloud images, what you are responsible for, and how plans end.",
+  "h1": "Terms of service",
+  "heroText": "These are the rules for using this site. They are written to be read in a few minutes, and they cover free use, paid plans and what you make with either.",
+  "ctas": [
+    {
+      "label": "Generate an image free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-site-is",
+      "title": "What this site is",
+      "body": "Perchance AI Image Generator is an independent site run by its owner. It offers a free [image generator](/) that works on your device and paid plans that add a stronger cloud model, with the figures on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "",
+      "items": [
+        {
+          "title": "Free use",
+          "body": "Runs on your device with no account and no daily count. Make as many pictures as your browser will handle."
+        },
+        {
+          "title": "Cloud images",
+          "body": "Each one is counted against the allowance of the plan you bought. At busy times a request waits in a queue before the picture arrives."
+        },
+        {
+          "title": "Your results",
+          "body": "The same prompt with a different seed or aspect ratio gives a different picture. Look at what you got before you rely on it."
+        }
+      ]
+    },
+    {
+      "id": "what-you-are-responsible-for",
+      "title": "What you are responsible for",
+      "body": "",
+      "items": [
+        {
+          "title": "Lawful use",
+          "body": "Do not make or share anything illegal, including sexual images of minors."
+        },
+        {
+          "title": "Other people's rights",
+          "body": "A real person's face, a logo or a character may be protected. Check that you may use a picture before you publish or sell it."
+        },
+        {
+          "title": "Your account",
+          "body": "Keep the email you paid with accessible. Do not share or resell access to your plan."
+        },
+        {
+          "title": "Fair use of the service",
+          "body": "Do not automate bulk requests or try to bypass the allowance."
+        }
+      ]
+    },
+    {
+      "id": "plans-and-ending-them",
+      "title": "Plans and ending them",
+      "body": "A plan can be cancelled at any time and keeps working until the period you paid for ends. The details are in the [refund policy](/refund/), and a question about a charge can go through the [contact form](/contact/)."
+    },
+    {
+      "id": "independence-and-no-warranty",
+      "title": "Independence and no warranty",
+      "body": "This site is not run by, endorsed by or connected to Perchance, the perchance.org project, or anyone behind it; names used here belong to their owners. The service is offered as it is: nothing promises a particular picture or that it will never pause."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of service",
+    "description": "The terms for using Perchance AI Image Generator: free use on your device, paid cloud images, what you are responsible for, and how plans end.",
+    "datePublished": "2026-12-29",
+    "author": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Perchance AI Image Generator",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://site.example/terms/"
+    }
+  }
+}

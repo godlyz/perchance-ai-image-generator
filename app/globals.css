@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* Contact */
+.pc-contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--ss-gap,32px);align-items:start;padding-block:var(--ss-section-gap,48px)}
+.pc-form{display:grid;gap:var(--ss-gap-2,12px);background:var(--ss-surface);padding:var(--ss-pad,24px);border-radius:var(--ss-radius)}
+.pc-form label{font-weight:600}
+.pc-form input,.pc-form textarea{width:100%;font:inherit;color:var(--ss-text);background:var(--ss-field,var(--ss-ground,#1c1c1f));border:1px solid var(--ss-edge);border-radius:calc(var(--ss-radius) - 8px);padding:12px 14px}
+.pc-form input:focus-visible,.pc-form textarea:focus-visible{outline:2px solid var(--ss-accent);outline-offset:2px}
+.pc-fieldhint{margin:0;font-size:14px;opacity:.8}
+@media (max-width:760px){.pc-contact{grid-template-columns:1fr}}
+
+/* Page title: one size for every inner page, room above, its intro beside it. */
+main > .pc-pagehead{margin-block-start:var(--ss-section-gap,var(--space-xl-2xl));}
+.pc-pagehead{inline-size:100%;box-sizing:border-box;padding-inline:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ss-gap,32px);align-items:center}
+.pc-pagehead .pc-title{margin:0;font-size:clamp(36px,4.5vw,56px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.pc-pagehead .pc-intro{margin:0;color:var(--ss-text-muted,var(--text-muted));font-size:18px;line-height:1.5;text-wrap:pretty}
+@media (max-width:860px){.pc-pagehead{grid-template-columns:1fr}.pc-pagehead .pc-title{font-size:clamp(30px,8vw,40px)}}
+
+/* Billing toggle: the chosen period is filled, the other is quiet. */
+.pc-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:calc(var(--radius,12px) - 2px);background:var(--surface-alt);width:max-content}
+.pc-toggle-button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border:0;border-radius:calc(var(--radius,12px) - 6px);background:transparent;color:var(--text-muted);cursor:pointer}
+.pc-toggle-button:hover{color:var(--text)}
+.pc-toggle-button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent,#fff)}
+.pc-toggle-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Tables scroll inside their own box on a phone instead of squeezing. */
+.pc-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pc-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pc-table th,.pc-table td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.pc-table thead th{font-weight:600}
+.pc-table td{min-width:120px}
+.pc-checked{margin:0 0 8px;font-size:14px;color:var(--text-muted)}
+
+/* Header links: grouped, never touching. */
+[data-chrome="site"] .ss-header-nav{gap:var(--space-m,24px)}
+[data-chrome="site"] .ss-header-nav a{display:inline-block;padding:8px 2px;white-space:nowrap}
+[data-chrome="site"] .ss-header-nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+/* pricing table: scrolls inside its box instead of squeezing columns */
+.pc-tablewrap { overflow-x: auto; }
+.pc-table { min-width: 560px; width: 100%; }
+
+select.pc-select, .pc-form select, .pc-tool select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-inline-end:36px;color-scheme:dark}
+select:hover, .pc-tool select:hover{border-color:var(--text,var(--ss-text))}
+/* Edge on every text field, in every state (the tool's prompt box is a control). */
+.pc-form :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.pc-tool :where(textarea, input:not([type="checkbox"]):not([type="radio"]), select){
+  border:2px solid var(--ss-edge, color-mix(in srgb,currentColor 35%,transparent));
+  background:var(--ss-field, var(--ss-ground, #1c1c1f)); color:var(--ss-text, currentColor);}
+.pc-tool textarea:focus-visible, .pc-form :is(input,textarea,select):focus-visible{
+  outline:2px solid var(--accent); outline-offset:1px;}
+.pc-tool .pc-prompt{display:block; inline-size:100%; min-block-size:7.5em; padding:12px 14px; resize:vertical;}
+.pc-tool .pc-fieldhint{display:block; margin-block-start:6px; font-size:.875rem;}
+.pc-tool :where(button.pc-chip){white-space:normal; overflow:visible; text-overflow:clip; inline-size:100%; text-align:start; min-block-size:44px;}
+@media (min-width:900px){ .pc-tool :where(button.pc-chip){inline-size:auto;} }
+
+/* Tool controls: visible edges on every field, in each state. */
+.pc-tool .pc-prompt{border:2px solid var(--line,var(--ss-edge,#3a3a3a));background:var(--ss-field,var(--ss-ground,transparent));transition:border-color .15s}
+.pc-tool .pc-prompt:hover{border-color:var(--text,var(--ss-text))}
+.pc-tool .pc-prompt:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.pc-tool .pc-prompt[aria-invalid="true"]{border-color:var(--danger,#c0392b)}
+.pc-fieldhint{margin:6px 0 0;font-size:15px;color:var(--ss-text-muted,var(--text-muted));text-wrap:pretty}
+
+/* Seed row: the number and its button each take their own room. */
+.pc-seed{display:flex;align-items:center;gap:12px;min-block-size:44px;flex-wrap:wrap}
+.pc-seed .pc-seed-input{flex:1 1 8ch;min-inline-size:0;min-block-size:44px}
+.pc-seed .seed{margin:0;font-variant-numeric:tabular-nums;font-size:18px;min-inline-size:5ch}
+.pc-seed .pc-seed-new{flex:0 0 auto;white-space:nowrap}
+
+.pc-result .pc-error{margin:0;font-weight:600}
+
+/* Quiet buttons are still buttons: a hand cursor, a real height and an edge. */
+.pc-tool .pc-link, .pc-result .pc-link{cursor:pointer;display:inline-flex;align-items:center;min-block-size:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--radius-control,10px);background:var(--surface-alt);color:var(--text);font:inherit;font-weight:600;text-decoration:none}
+.pc-tool .pc-link:hover, .pc-result .pc-link:hover{border-color:var(--text)}
+.pc-tool .pc-link:focus-visible, .pc-result .pc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pc-form :is(button, [type="submit"]){cursor:pointer;border-radius:var(--radius-control,10px)}
+/* Fields: an edge that reads against the background on a phone. */
+.pc-form :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.pc-tool :where(textarea, input:not([type="checkbox"]):not([type="radio"]), select),
+.pc-tool .pc-prompt{border:2px solid color-mix(in srgb, currentColor 55%, transparent)}
+@media (max-width:760px){.pc-contact .pc-form{padding-inline:0;background:transparent;border-radius:0}}
+
+/* Lists of points: each item its own block, its lead phrase on its own line. */
+:where(.pc-steps, .pc-list){display:grid;gap:var(--space-s,16px);margin:0;padding:0;list-style:none;counter-reset:pc-step}
+:where(.pc-steps, .pc-list) > li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3xs,4px);min-inline-size:0;padding-inline-start:2em;position:relative}
+:where(.pc-steps, .pc-list) > li::before{position:absolute;inset-inline-start:0;font-weight:700;color:var(--accent)}
+.pc-list > li::before{content:"\2022"}
+ol.pc-steps > li{counter-increment:pc-step}
+ol.pc-steps > li::before{content:counter(pc-step) ".";font-variant-numeric:tabular-nums}
+:where(.pc-steps, .pc-list) > li > strong{display:block}
+
+/* The home title at the display size; body prose at a readable measure. */
+.ss-hero-head h1{font-size:var(--text-display,var(--step-4));line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+:where(.pc-pagehead .pc-intro, .ss-body > p, .pc-contact-aside p){max-inline-size:68ch}
+.pc-pagehead .pc-intro{min-inline-size:0}

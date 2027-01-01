@@ -1,0 +1,88 @@
+{
+  "title": "About – Perchance AI Image Generator",
+  "description": "Who runs this independent site, how its browser-based generator makes a picture from your prompt, and what it deliberately leaves out.",
+  "h1": "About Perchance AI Image Generator",
+  "heroText": "This is a small, independent site with one job: turning a sentence into a picture for people who want an image now and would rather not create an account for it. It is built for hobby creators and small businesses making posts, mock-ups and rough ideas.",
+  "ctas": [
+    {
+      "label": "Generate an image",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-an-image-is-made",
+      "title": "How an image is made",
+      "body": "The tool reads three things: your text prompt, an optional style preset and an aspect ratio. Nothing else is asked for.",
+      "steps": [
+        {
+          "title": "It reads your prompt",
+          "body": "The words you type are the whole instruction. A style preset, if you pick one, only tilts the look; it never replaces what you wrote."
+        },
+        {
+          "title": "It draws on your device",
+          "body": "An open one-step model runs inside your browser and produces the picture locally. Your prompt is not uploaded and no account is involved."
+        },
+        {
+          "title": "It hands back three things",
+          "body": "The picture, the prompt that made it and its seed. With the prompt and seed you can reproduce the result or change one word and compare."
+        },
+        {
+          "title": "What follows from running in a browser",
+          "body": "It needs a recent browser with hardware acceleration, and a phone is slower than a desktop. The first visit waits while the model files load. Pictures are at most 512 pixels on each side."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it leaves out",
+      "body": "Some things are left out on purpose, not because they are hard.",
+      "items": [
+        {
+          "title": "No reference image",
+          "body": "It works from words only. Uploading a photo for the picture to copy is not part of this version."
+        },
+        {
+          "title": "No video or animation",
+          "body": "It makes still pictures. A moving image is a different tool."
+        },
+        {
+          "title": "No adult mode",
+          "body": "The site is for ordinary pictures and does not offer a setting for adult content."
+        },
+        {
+          "title": "No ads",
+          "body": "Free use costs nothing because your own device does the work, so there is nothing to sell your attention to."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, who also reads every message that comes in. It is not affiliated with perchance.org and uses the name only because it is what people search for. To ask about a result, a plan or your data, write through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Perchance AI Image Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Article",
+        "headline": "About Perchance AI Image Generator",
+        "author": {
+          "@id": "https://site.example/#organization"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "mainEntityOfPage": "https://site.example/about/"
+      }
+    ]
+  }
+}
