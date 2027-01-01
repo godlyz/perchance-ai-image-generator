@@ -19,6 +19,7 @@ export default function PricingPage({ content, config, language }: NativePagePro
         <Body text={plansSection?.body} />
         <BillingToggle plans={plans} language={language ?? "en"} />
         <p className="pc-note">{t.salesClosed}</p>
+        <p className="pc-note">Comparing free and paid tools across the market? Read <a href="/ai-image-generator-pricing-how/">how AI image generator pricing works</a>.</p>
       </Section>
       <SectionList sections={rest} faq={content.faq} actionLabel={actionLabel} />
     </PageShell>
