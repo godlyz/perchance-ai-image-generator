@@ -12,14 +12,16 @@ export default function ContactPage({ content, config, language }: NativePagePro
   return (
     <PageShell config={config} language={language ?? "en"}>
       <PageTitle title={content.h1} intro={content.heroText} />
-      <div className="ss-container pc-contact">
-        <ContactForm language={language ?? "en"} />
-        {first ? (
-          <section className="pc-contact-aside" id={first.id} data-section>
-            <h2>{first.title}</h2>
-            <Body text={first.body} />
-          </section>
-        ) : null}
+      <div className="ss-lines">
+        <div className="ss-container pc-contact">
+          <ContactForm language={language ?? "en"} />
+          {first ? (
+            <section className="pc-contact-aside" id={first.id} data-section>
+              <h2>{first.title}</h2>
+              <Body text={first.body} />
+            </section>
+          ) : null}
+        </div>
       </div>
       <SectionList sections={rest} faq={content.faq} actionLabel={actionLabel} />
     </PageShell>
