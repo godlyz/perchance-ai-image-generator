@@ -39,6 +39,7 @@ const primary = {
   pixelSize: "Pixel size",
   seed: "Seed",
   words: "words",
+  inPrompt: "in your prompt",
   copy: "Copy prompt",
   copied: "Copied",
   copyFailed: "Copy failed: select the prompt text and copy it by hand.",

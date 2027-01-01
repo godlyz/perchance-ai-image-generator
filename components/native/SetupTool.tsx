@@ -9,7 +9,7 @@ import type { UiStrings } from "@/lib/ui-strings";
 // here, the result is the full prompt, its pixel size, the seed and the count.
 
 export type SetupInput = { prompt: string; style: StyleId; ratio: RatioId; seed: number };
-export type Setup = { prompt: string; fullPrompt: string; width: number; height: number; seed: number; words: number };
+export type Setup = { prompt: string; fullPrompt: string; width: number; height: number; seed: number; words: number; promptWords: number };
 
 export const STYLES = [
   { id: "none", phrase: "", label: "None" },
@@ -40,7 +40,7 @@ export function buildSetup(input: SetupInput): Setup {
   const seed = Number.isFinite(input.seed) ? Math.abs(Math.floor(input.seed)) % 1_000_000 : 0;
   const fullPrompt = phrase ? `${prompt}, ${phrase}` : prompt;
   // The count covers the whole line the card shows and copies, the style phrase included.
-  return { prompt, fullPrompt, width: ratio.w, height: ratio.h, seed, words: countWords(fullPrompt) };
+  return { prompt, fullPrompt, width: ratio.w, height: ratio.h, seed, words: countWords(fullPrompt), promptWords: countWords(prompt) };
 }
 
 export const randomSeed = () => Math.floor(Math.random() * 1_000_000);
@@ -57,7 +57,7 @@ function SetupCard({ setup, t, live = false }: { setup: Setup; t: UiStrings; liv
       <p className="pc-card-prompt">{setup.fullPrompt}</p>
       <dl className="pc-figures">
         <div><dt>{t.pixelSize}</dt><dd>{setup.width} × {setup.height}</dd></div>
-        <div><dt>{t.words}</dt><dd>{setup.words} {t.words}</dd></div>
+        <div><dt>{t.words}</dt><dd>{setup.words} {t.words}{setup.promptWords !== setup.words ? <> <span className="pc-wordsplit">({setup.promptWords} {t.words} {t.inPrompt})</span></> : null}</dd></div>
         <div><dt>{t.seed}</dt><dd className="seed">{setup.seed}</dd></div>
       </dl>
     </div>
