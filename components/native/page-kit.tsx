@@ -69,10 +69,12 @@ export type SectionListProps = {
   actionLabel: string;
   /** Rendered under a section's lead, by its id. */
   extra?: (id: string) => ReactNode;
+  /** Rendered halfway down a section's items list, by its id. */
+  extraMid?: (id: string) => ReactNode;
 };
 
 /** The page's sections in their approved order, each answered once. */
-export function SectionList({ sections, faq, actionLabel, extra }: SectionListProps) {
+export function SectionList({ sections, faq, actionLabel, extra, extraMid }: SectionListProps) {
   return (
     <>
       {sections.map((section, index) => {
@@ -96,7 +98,15 @@ export function SectionList({ sections, faq, actionLabel, extra }: SectionListPr
           <Section key={section.id} id={section.id} title={section.title} band={index % 2 === 1}>
             <Body text={section.body} />
             {steps.length ? <ol className="pc-steps">{steps.map((s, i) => <li key={i}><strong>{inline(s.title)}</strong>{s.text ? <span> {inline(s.text)}</span> : null}</li>)}</ol> : null}
-            {items.length ? <ul className="pc-list">{items.map((s, i) => <li key={i}><strong>{inline(s.title)}</strong>{s.text ? <span> {inline(s.text)}</span> : null}</li>)}</ul> : null}
+            {items.length ? (() => {
+              const mid = extraMid?.(section.id) ?? null;
+              const list = (slice: typeof items) => (
+                <ul className="pc-list">{slice.map((s, i) => <li key={i}><strong>{inline(s.title)}</strong>{s.text ? <span> {inline(s.text)}</span> : null}</li>)}</ul>
+              );
+              if (!mid || items.length < 2) return list(items);
+              const splitAt = Math.ceil(items.length / 2);
+              return <>{list(items.slice(0, splitAt))}{mid}{list(items.slice(splitAt))}</>;
+            })() : null}
             <DataTable section={section} />
             {extra?.(section.id)}
           </Section>

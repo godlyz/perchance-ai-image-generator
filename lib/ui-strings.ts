@@ -75,6 +75,18 @@ const primary = {
   contactUnavailable: "The contact form is not connected at the moment. Please try again later.",
   copyPrompt: "Copy prompt",
   generateFree: "Generate an image free",
+
+  // Figures on the home page, drawn in code
+  mapOnDevice: "On this page, on your device",
+  mapInGenerator: "In your image generator",
+  mapCaption: "Your words leave your device only in the line you paste.",
+  mapFreeNote: "$0 · no account · no daily count · no ads",
+  mapPaste: "copy & paste",
+  mapWordCount: "Word count",
+  mapPicture: "Your picture",
+  mapWeakTitle: "Too little to go on",
+  mapReadyTitle: "Ready for the card",
+  mapTipCaption: "Name the subject, add the light, keep near twenty words.",
   contactPrivacy: "Only your email and message are stored, to reply to you.",
 } satisfies Record<string, string>;
 
