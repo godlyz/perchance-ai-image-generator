@@ -60,6 +60,7 @@
               "Largest picture",
               "Up to 512 px wide",
               "Up to 1024 px wide",
+              "Up to 1024 px wide",
               "Up to 1024 px wide"
             ]
           },
@@ -68,7 +69,8 @@
               "Prompts running at once",
               "One",
               "One",
-              "Three"
+              "Three",
+              "One"
             ]
           },
           {
@@ -76,13 +78,15 @@
               "Place in the queue",
               "No queue",
               "Standard",
-              "Priority"
+              "Priority",
+              "Standard"
             ]
           },
           {
             "cells": [
               "Runs on an old phone or laptop",
               "Needs a recent browser",
+              "Yes, nothing to install",
               "Yes, nothing to install",
               "Yes, nothing to install"
             ]
@@ -92,13 +96,15 @@
               "Pictures kept on the site",
               "Not kept",
               "30 days",
-              "90 days"
+              "90 days",
+              "—"
             ]
           },
           {
             "cells": [
               "Account needed",
               "No",
+              "Yes",
               "Yes",
               "Yes"
             ]
@@ -108,13 +114,15 @@
               "Renews",
               "Never",
               "Monthly or yearly",
-              "Monthly or yearly"
+              "Monthly or yearly",
+              "Never"
             ]
           },
           {
             "cells": [
               "Unused images carry over",
               "Not applicable",
+              "No",
               "No",
               "No"
             ]
@@ -126,12 +134,62 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How charges, cancellations and refunds work; the rules themselves are on the [refund policy](/refund/) and [terms of service](/terms/) pages."
+      "body": "How charges, cancellations and refunds work; the rules themselves are on the [refund policy](/refund/) and [terms of service](/terms/) pages.",
+      "table": {
+        "columns": [
+          "Price",
+          "What's included"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "Pictures made on your own device with no sign-in, at most 512 pixels on each side, prompt and seed shown."
+            ]
+          },
+          {
+            "cells": [
+              "Pro",
+              "$10 a month",
+              "Every image from a stronger cloud model, on any phone or old laptop, nothing to install."
+            ]
+          },
+          {
+            "cells": [
+              "Pro, billed yearly",
+              "$96 a year ($8 a month)",
+              "The same plan as Pro, paid once a year."
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "$20 a month",
+              "260 cloud images, three prompts running at once, first in the queue."
+            ]
+          },
+          {
+            "cells": [
+              "Studio, billed yearly",
+              "$180 a year ($15 a month)",
+              "Studio for the year, never think about renewing."
+            ]
+          },
+          {
+            "cells": [
+              "7-Day Pass",
+              "$7, once",
+              "A hundred cloud images within a week, the same cloud model as Pro, ends on its own."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "trust",
       "title": "Payment",
-      "body": "Card, Apple Pay, Google Pay, Alipay and WeChat Pay where your account offers them. Any tax is shown by the checkout before you pay."
+      "body": "Any tax is shown by the checkout before you pay."
     }
   ],
   "faq": [

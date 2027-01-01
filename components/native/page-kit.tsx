@@ -80,6 +80,7 @@ export function SectionList({ sections, faq, actionLabel, extra }: SectionListPr
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={index % 2 === 1}>
               <Faq items={faq ?? []} />
+              <DataTable section={section} />
             </Section>
           );
         }
