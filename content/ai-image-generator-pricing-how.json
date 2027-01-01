@@ -1,0 +1,180 @@
+{
+  "title": "AI Image Generator Pricing: How Free and Paid Tools Charge",
+  "description": "How free AI image generators cover their costs, what paid subscriptions and per-image packs add, what a free plan really gives you, and when paying is worth it.",
+  "h1": "AI image generator pricing: how free and paid tools charge",
+  "heroText": "Free generators, monthly subscriptions and per-image credit packs cover their costs in different ways. Here is how each model works, what a free plan actually gives you, and when a paid plan earns its keep.",
+  "ctas": [
+    { "label": "See the plans", "href": "/pricing/", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "how-free-pays",
+      "title": "How free AI image generators cover their costs",
+      "body": "Generating an image costs real computing time, so a tool that charges nothing has to cover that cost some other way. In practice free AI image generators pay for themselves through a mix of the following, while paid subscriptions replace all of them with one predictable payment.",
+      "items": [
+        {
+          "title": "Advertising",
+          "body": "Ad slots on and around the generator are the classic trade: you watch or wait, the advertiser pays for the compute. Perchance-style pages work this way — the generator is free because the page itself sells attention."
+        },
+        {
+          "title": "Upsells",
+          "body": "The free output doubles as the sample. The paid tiers sell what the free run holds back: full resolution, no watermark, a place in a shorter queue, private generation, or the right to use the image commercially."
+        },
+        {
+          "title": "Limits",
+          "body": "Daily caps, smaller default sizes and slower queues keep the compute bill flat. The tool stays free precisely because each visitor gets a bounded share of it."
+        },
+        {
+          "title": "Your input",
+          "body": "Some free tools reserve the right to use prompts and results to improve their models. Paid plans more often promise that your generations stay private."
+        }
+      ]
+    },
+    {
+      "id": "charging-models",
+      "title": "The three ways image tools charge",
+      "body": "Across the market, AI image tools monetise in three shapes. Most sites combine a free tier with one or both of the paid shapes behind it.",
+      "table": {
+        "caption": "Free tier, subscription and per-image pricing compared",
+        "columns": ["Free tier", "Monthly subscription", "Pay per image"],
+        "rows": [
+          {
+            "cells": [
+              "What you pay",
+              "Nothing up front; you spend patience in queues and around ads",
+              "A fixed amount every month or year, whether you generate much or little",
+              "A credit pack, spent image by image"
+            ]
+          },
+          {
+            "cells": [
+              "What you get",
+              "A bounded number of images, often watermarked, capped resolution or a shared queue",
+              "A set monthly allowance, full resolution, faster queues and commercial rights",
+              "Full-quality images that usually last as long as the credits do"
+            ]
+          },
+          {
+            "cells": [
+              "Best for",
+              "Trying a tool, or making a picture now and then",
+              "Regular work with a predictable number of images",
+              "Occasional use that still needs full quality"
+            ]
+          },
+          {
+            "cells": [
+              "Watch for",
+              "Daily resets, watermarks and commercial-use restrictions",
+              "Paying through the months you barely use",
+              "Credits that expire, or a higher price per image than a plan would work out to"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "free-plan",
+      "title": "What you actually get on a free plan",
+      "body": "Free tiers differ, but the levers they pull are the same few. Knowing them tells you in one look what any tool's free plan is really worth.",
+      "items": [
+        {
+          "title": "Daily limits",
+          "body": "A number of generations per day, resetting on a schedule. Serious for a one-off picture, tight for a working afternoon."
+        },
+        {
+          "title": "Resolution caps",
+          "body": "Free output often comes out smaller, or locks the larger sizes behind the paid tiers. Fine for a mock-up, limiting for print or a hero image."
+        },
+        {
+          "title": "Queues",
+          "body": "Free jobs wait behind paying ones. At busy hours that can turn a ten-second render into a wait measured in minutes."
+        },
+        {
+          "title": "Watermarks",
+          "body": "A stamp on the corner of every free image, removed on the paid tiers. It marks the picture as a sample rather than a deliverable."
+        },
+        {
+          "title": "Sign-up walls",
+          "body": "Some free tiers ask for an account, an email or an app install before the first image. Fully free generators skip this entirely."
+        },
+        {
+          "title": "Rights",
+          "body": "Personal use is nearly always allowed; commercial use is the right most often held back for paying customers. Check the terms before a free image goes into anything you sell."
+        }
+      ]
+    },
+    {
+      "id": "paid-worth-it",
+      "title": "When a paid plan is worth it — and when free is enough",
+      "body": "The honest answer depends on volume and use, not on the tool. The paid tiers pay for themselves in exactly the cases below; outside them, a good free generator does the same job for nothing.",
+      "items": [
+        {
+          "title": "Worth paying: you generate every day",
+          "body": "A daily habit blows through any free cap. A subscription's monthly allowance costs less than the time spent waiting out free resets."
+        },
+        {
+          "title": "Worth paying: the image is the deliverable",
+          "body": "Full resolution, no watermark and commercial rights are the three things client work needs, and they are exactly what paid tiers sell."
+        },
+        {
+          "title": "Worth paying: you need it now, every time",
+          "body": "Priority queues turn generation into a tool instead of a lottery. If a render delays a launch, the plan is cheaper than the delay."
+        },
+        {
+          "title": "Free is enough: occasional pictures",
+          "body": "A few images a week for drafts, mood boards or personal use fit inside almost any free tier."
+        },
+        {
+          "title": "Free is enough: exploring styles",
+          "body": "Learning what a model can do costs many small attempts. Do that exploring on a free generator, then pay where you settle."
+        },
+        {
+          "title": "Free is enough: one-off private use",
+          "body": "A watermark and a cap cost nothing that matters when the picture is for you alone."
+        }
+      ]
+    },
+    {
+      "id": "perchance-style",
+      "title": "Perchance-style generators: fully free, no sign-up",
+      "body": "Perchance-style generators sit in their own corner of the pricing map: the generator is free to use with no account, no credits and no trial clock, supported by the page's ads rather than your wallet. You open the page, write a prompt, and generate. The trade-offs are the flip side of that freedom: less fine control over the model, output quality and style consistency that vary more than a tuned paid service, and no cloud storage of your history.\n\nThey compare to paid plans like this: a paid subscription buys control, consistency, priority and rights; a Perchance-style generator buys access. For a prompt idea, a quick illustration or a style experiment, access is the whole job — which is why this site's [free prompt setup card](/) runs on your own device with no sign-up at all, and why the paid plans behind it exist only for the work free tiers genuinely cannot do.\n\nThis site follows the same split. The tool on the [home page](/) is free, needs no account and keeps your setup on your device; the [paid plans](/pricing/) — Pro and Studio monthly or yearly, plus a one-off 7-Day Pass — are for generating on the site's cloud model with bigger allowances, full resolution and commercial rights."
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "The short answers to the questions free pricing always raises."
+    },
+    {
+      "id": "start-now",
+      "title": "Free or paid, start with the setup",
+      "body": "Write the prompt, set the style, size and seed, and copy the finished line — then decide which tier earns it. See what Free, Pro, Studio and the 7-Day Pass each include on the plans page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a catch to free AI image generators?",
+      "answer": "The catch is the trade, not a trap: you exchange patience and attention for compute. Free tiers bound what you get with daily limits, queues, smaller sizes or watermarks, and ad-supported pages show advertising. A genuinely free generator that hides none of this — no sign-up, no credits, no surprise paywall at the download button — has no catch beyond those visible limits."
+    },
+    {
+      "question": "Are there hidden fees with free AI image generators?",
+      "answer": "Legitimate free generators charge nothing and never ask for a card. The patterns to be wary of sit just off that line: a download button that demands an account, a trial that converts into a subscription unless you cancel, or credits sold at checkout after the free tier drew you in. If a tool never asks for payment details, it cannot charge you; prefer those, and read the pricing page before signing up anywhere that does."
+    },
+    {
+      "question": "Can I use images from a free generator commercially?",
+      "answer": "It depends on the tool's terms, not on whether you paid. Some free tiers allow commercial use outright, some attach it to a watermark-free paid export, and a few restrict it to personal use. The rule of thumb: the terms page decides, and the paid tiers usually buy the rights along with the resolution. This site states the rights for each tier, Free included, on its plans page."
+    },
+    {
+      "question": "Do I need an account to use a free AI image generator?",
+      "answer": "Not always. Perchance-style generators and browser-based tools need no sign-up at all; larger hosted services usually gate the free tier behind an account so they can count your daily limit. If a page asks for an email before showing you the tool, that is the sign-up wall, not a requirement of image generation itself."
+    },
+    {
+      "question": "Why do free AI image generators have daily limits?",
+      "answer": "Because each image costs computing time, and an unbounded free tier would be unbounded cost. Daily caps, queues and resolution limits are how a free service keeps the bill flat while staying free for everyone. Paid plans exist to lift exactly those limits for the people who hit them."
+    },
+    {
+      "question": "Why does this site have paid plans if the generator is free?",
+      "answer": "The free side of this site — the prompt setup card and browser generation — runs on your own device, so it costs nothing to serve and stays free with no account. The paid plans pay for the cloud model: bigger allowances, full resolution, priority and commercial rights. One pays for compute; the other never asks you to."
+    }
+  ]
+}
