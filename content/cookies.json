@@ -1,16 +1,15 @@
 {
-  "title": "Cookie Policy – Perchance AI Image Generator",
-  "description": "Which cookies Perchance AI Image Generator sets (only a sign-in session), which the payment processor sets, and how to block them.",
-  "h1": "Cookie policy",
-  "heroText": "Which cookies this site sets, which the payment processor sets, and what changes if you block them.",
-  "ctas": [
-    {
-      "label": "Generate an image free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Perchance AI Image Generator",
+  "description": "Cookie Policy for Perchance AI Image Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Perchance AI Image Generator. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever added, each one is listed on this page, with its purpose and lifetime, before it is set."
+    },
     {
       "id": "the-cookie-this-site-sets",
       "title": "The cookie this site sets",
@@ -35,27 +34,17 @@
           "body": "The site sets no advertising or cross-site tracking cookies. What it holds about you otherwise is described in the [privacy policy](/privacy/)."
         }
       ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "This site is independent and not affiliated with perchance.org or any image generator named on these pages. Names appear only to describe what the tool does, and belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie policy",
-    "description": "Which cookies Perchance AI Image Generator sets (only a sign-in session), which the payment processor sets, and how to block them.",
-    "datePublished": "2026-12-29",
-    "author": {
-      "@type": "Organization",
-      "name": "Perchance AI Image Generator",
-      "url": "https://site.example/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Perchance AI Image Generator",
-      "url": "https://site.example/"
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://site.example/cookies/"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-29"
   }
 }

@@ -107,6 +107,8 @@ select:hover, .pc-tool select:hover{border-color:var(--text,var(--ss-text))}
 /* Seed row: the number and its button each take their own room. */
 .pc-seed{display:flex;align-items:center;gap:12px;min-block-size:44px;flex-wrap:wrap}
 .pc-seed .pc-seed-input{flex:1 1 8ch;min-inline-size:0;min-block-size:44px}
+/* On a phone the seed row stacks, so the example text fits without clipping. */
+@media (max-width:760px){.pc-seed .pc-seed-input{flex-basis:100%}}
 .pc-seed .seed{margin:0;font-variant-numeric:tabular-nums;font-size:18px;min-inline-size:5ch}
 .pc-seed .pc-seed-new{flex:0 0 auto;white-space:nowrap}
 
@@ -117,10 +119,11 @@ select:hover, .pc-tool select:hover{border-color:var(--text,var(--ss-text))}
 .pc-tool .pc-link, .pc-result .pc-link{cursor:pointer;display:inline-flex;align-items:center;min-block-size:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--radius-control,10px);background:transparent;color:var(--text);font:inherit;font-weight:600;text-decoration:none}
 .pc-tool .pc-link:hover, .pc-result .pc-link:hover{border-color:var(--text)}
 .pc-tool .pc-link:focus-visible, .pc-result .pc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.pc-form :is(button, [type="submit"]){cursor:pointer;border-radius:var(--radius-control,10px)}
+.pc-form :is(button, [type="submit"]):not(.ss-primary){cursor:pointer;border-radius:var(--radius-control,10px)}
 /* The site's three button looks: primary (accent, round), secondary (dark fill,
    r10, recipe-styles .ss-secondary) and quiet (outlined, transparent). */
 .ss-button{display:inline-flex;align-items:center;justify-content:center;min-block-size:48px;padding:0 24px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent,#1e1b18);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.ss-button.ss-button-primary{border-radius:999px}
 .ss-button:hover{background:#ffd75c}
 .ss-button:active{transform:scale(0.97)}
 .pc-toggle-button[aria-pressed="true"]{border-radius:999px}
@@ -142,5 +145,9 @@ ol.pc-steps > li::before{content:counter(pc-step) ".";font-variant-numeric:tabul
 /* The home title at the display size; body prose at a readable measure. */
 .ss-hero-head h1{font-size:var(--text-display,var(--step-4));line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
 :where(.pc-pagehead .pc-intro, .ss-body > p, .pc-contact-aside p){max-inline-size:68ch}
+
+/* Shared section rhythm: one tighter step between sections on every page,
+   instead of the kit's tallest setting. Spacing only; prose is untouched. */
+:root{--ss-section:var(--space-l);--ss-radius:var(--radius-control,10px)}
 .ss-flow > :where(p){max-inline-size:68ch}
 .pc-pagehead .pc-intro{min-inline-size:0}
